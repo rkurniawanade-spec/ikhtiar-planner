@@ -77,7 +77,9 @@ main{padding-bottom:84px}
  <a class="dx" href="#doa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7"/></svg>Doa</a>
  <a class="dx" href="#catatan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h6"/></svg>Catatan</a>
  <a class="dx" href="#riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Riwayat</a>
- <a href="#lainnya" data-also="quran mimpi doa catatan riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>Menu</a>
+ <a class="dx" href="#modul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5c2.6-1.4 5.3-1.4 8 0v14c-2.7-1.4-5.4-1.4-8 0zM12 5.5c2.7-1.4 5.4-1.4 8 0v14c-2.6-1.4-5.3-1.4-8 0"/></svg>Panduan</a>
+ <a class="dx" href="#bonus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg>Bonus</a>
+ <a href="#lainnya" data-also="quran mimpi doa catatan riwayat afirmasi syukur muhasabah modul bonus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>Menu</a>
 </nav>
 <main>
 
@@ -172,16 +174,18 @@ details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px
   </div>
  </div>
  <div class="wrap">
+  <div id="xban" class="col" style="gap:10px"></div>
   <div class="sample" id="smp" hidden><span>Ini data contoh supaya kamu bisa lihat cara kerjanya.</span><button class="btn ghost" data-reset>Mulai dari nol</button></div>
   <a class="ramb" id="ramb" href="#ramadan" hidden></a>
-  <div class="ayat"><p id="ay"></p><span class="mute" id="ayr"></span></div>
+  <div class="ayat"><span class="sub">Kata Allah untukmu hari ini</span><p class="ar" id="aya"></p><p class="mute"><i id="ayl"></i></p><p id="ay"></p><span class="src" id="ayr"></span></div>
   <div class="cols">
    <div class="col">
     <div class="card y"><h3>Pagi, mulai dengan Bismillah</h3>
-     <p class="quote" id="af"></p>
+     <span class="sub">Asmaul Husna, bacalah sebelum memulai harimu</span><div class="asma" id="asma"></div>
+     <p class="quote" id="af"></p><a class="lnk" href="#afirmasi">Pilih afirmasi lain ›</a>
      <label class="mute" for="niat">Niatku hari ini</label>
      <textarea id="niat" placeholder="Bismillah, hari ini aku berniat..."></textarea>
-     <details><summary>Doa pagi setelah Subuh</summary><p class="ar">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا</p><p class="mute">Allahumma inni as’aluka ‘ilman nafi’an, wa rizqan thayyiban, wa ‘amalan mutaqabbalan. Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima. (HR. Ibnu Majah)</p></details>
+     <details><summary>3 doa pagi</summary><div id="dpagi"></div></details>
     </div>
     <div class="card"><div class="ch"><h3>3 prioritas hari ini</h3><span class="mute">Pilih yang terpenting</span></div><div id="todo" class="col" style="gap:8px"></div></div>
     <div class="card g"><div class="ch"><h3>Ibadah harian</h3><span class="mute" id="ibc"></span></div>
@@ -190,8 +194,9 @@ details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px
      <div class="row sp"><span>Tilawah <span class="mute" id="tgl"></span></span><div class="step"><button data-hal="-1" aria-label="Kurangi halaman">−</button><b id="hal">0</b><button data-hal="1" aria-label="Tambah halaman">+</button><span class="mute">hal</span></div></div>
      <div class="bar"><i id="halb"></i></div>
      <span class="sub">Surat pilihan</span><div class="pills" id="surp"></div>
+     <span class="sub">Amalan tambahanku</span><div class="pills" id="xam"></div><a class="lnk" href="#riwayat">Ubah daftar amalan ›</a>
     </div>
-    <div class="card"><div class="ch"><h3>Jadwal ikhtiarku</h3><span class="mute">Diniatkan karena Allah</span></div><p class="chal" id="agh" hidden></p><div id="jad" class="col" style="gap:8px"></div><button class="lnk" id="addj">+ Tambah jadwal</button></div>
+    <div class="card"><div class="ch"><h3>Jadwal ikhtiarku</h3><span class="mute">Diniatkan karena Allah</span></div><p class="chal" id="agh" hidden></p><div id="jad" class="col" style="gap:8px"></div><div class="row sp"><button class="lnk" id="addj">+ Tambah jadwal</button><button class="lnk" id="jdx" data-act="jfill">Salin dari jadwal tetapku</button></div><details><summary>Doa sebelum berikhtiar</summary><div id="dikh"></div></details></div>
    </div>
    <div class="col">
     <div class="card"><h3>Perasaanku hari ini</h3><div class="pills" id="mood"></div><span class="sub">Stiker hari ini</span><div class="stks" id="stks"></div><label class="mute" for="doa">Doa khususku hari ini</label><textarea id="doa" placeholder="Tulis satu doa yang spesifik..."></textarea></div>
@@ -201,7 +206,10 @@ details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px
     <div class="card"><h3>Muhasabah diriku</h3><div id="mq" class="col" style="gap:10px"></div>
      <span class="sub">Nilai hariku</span><div class="rate" id="rate"></div>
      <label class="mute" for="dnote">Catatan dan pengingat</label><textarea id="dnote" placeholder="Hal yang ingin diingat..."></textarea>
-     <p class="quote" id="afm"></p></div>
+     <label class="mute">Afirmasi malamku</label><div id="afmx"></div>
+     <label class="mute">Mutiara hikmah hari ini</label><div id="hikx"></div>
+     <details><summary>Doa sebelum tidur</summary><div id="dmalam"></div></details>
+     <a class="lnk" href="#muhasabah">Sesi muhasabah lengkap ›</a></div>
    </div>
   </div>
  </div>
@@ -228,6 +236,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px
   <div class="figs" id="figs"></div>
   <div class="card"><div class="ch"><h3>Perjalanan khatam</h3><span class="mute" id="kh"></span></div><div class="bar"><i id="khb"></i></div></div>
   <div class="card"><div class="ch"><h3>Peta amalan</h3><span class="lg">kosong <i style="background:var(--soft)"></i><i style="background:color-mix(in srgb,var(--heat) 50%,var(--soft))"></i><i style="background:var(--heat)"></i> lengkap</span></div><div class="scroll"><table class="grid" id="grid"></table></div></div>
+  <div id="trx" class="col"></div>
  </div>
 </section>
 
@@ -261,7 +270,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px
 <section id="v-rencana" data-v hidden>
  <div class="vh">
   <h1>Rencana ikhtiar</h1>
-  <div class="seg" id="seg"><button data-tab="th">Tahunan</button><button data-tab="bl">Bulanan</button><button data-tab="mg">Mingguan</button></div>
+  <div class="seg" id="seg"><button data-tab="th">Tahunan</button><button data-tab="bl">Bulanan</button><button data-tab="mg">Mingguan</button><button data-tab="kl">Kalender</button></div>
   <div class="per"><button id="rp" aria-label="Sebelumnya">‹</button><b id="rl"></b><button id="rn" aria-label="Berikutnya">›</button></div>
   <div id="rbody" class="col"></div>
  </div>
@@ -298,6 +307,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px
     <div id="rgrp" class="col" style="gap:10px"></div>
     <div class="row sp"><span>Tilawah <span class="mute">target 20 halaman</span></span><div class="step"><button data-rh="-1" aria-label="Kurangi halaman">−</button><b id="rhal">0</b><button data-rh="1" aria-label="Tambah halaman">+</button><span class="mute">hal</span></div></div>
     <label class="mute" for="rpos">Bacaanku sampai (juz, surat, ayat)</label><input id="rpos" placeholder="Contoh: Juz 3, Ali ‘Imran ayat 92">
+    <div id="rdx" class="col xb"></div>
     <div><span class="sub">Minum air, dari sahur sampai malam</span><div class="cups" id="rcups"></div></div>
     <div><span class="sub">Perasaanku</span><div class="pills" id="rmood" style="margin-top:6px"></div></div>
    </div>
@@ -307,6 +317,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px
     <details><summary>Lihat semua 30 tantangan</summary><ol class="rall" id="rall"></ol></details>
    </div>
   </div>
+  <div id="rx" class="col"></div>
   <p class="mute">Sholat fardhu, sunnah, tilawah, air dan perasaan di sini tersambung dengan halaman Hari Ini, jadi cukup dicentang sekali.</p>
  </div>
 </section>
@@ -369,8 +380,10 @@ canvas[data-cv]{width:100%;height:380px;display:block;border:1px solid var(--lin
  <div class="vh">
   <h1>Mimpi dan langkah nyata</h1>
   <p class="mute">Mimpi tanpa langkah nyata hanya angan. Tulis niatnya, lalu pecah jadi langkah kecil minggu ini.</p>
-  <form class="card mf" id="mform"><div><label class="mute" for="mj">Mimpiku</label><input id="mj" required placeholder="Contoh: Hafal Juz 30"></div><div><label class="mute" for="mn">Niat Bismillah-nya</label><input id="mn" placeholder="Karena Allah, aku ingin..."></div><button class="btn">Tambah mimpi</button></form>
+  <form class="card mf" id="mform"><div><label class="mute" for="mj">Mimpiku</label><input id="mj" required placeholder="Contoh: Hafal Juz 30"></div><div><label class="mute" for="mn">Niat Bismillah-nya</label><input id="mn" placeholder="Karena Allah, aku ingin..."></div><div><label class="mute" for="mk">Kategori</label><select id="mk"></select></div><div><label class="mute" for="mt">Target waktu</label><input id="mt" placeholder="Contoh: Ramadan 2027"></div><div class="mfd"><label class="mute" for="md">Doa khususku</label><textarea id="md" rows="2" placeholder="Ya Allah, mudahkan..."></textarea></div><button class="btn">Tambah mimpi</button></form>
+  <div class="callout g">“Dan bahwa manusia hanya memperoleh apa yang telah diusahakannya.” <b>QS. An-Najm: 39</b> Mimpi yang baik boleh kamu langitkan dalam doa, lalu kamu ikhtiarkan dengan langkah kecil yang nyata.</div>
   <div class="mgrid" id="mlist"></div>
+  <div id="mx" class="col"></div>
  </div>
 </section>
 
@@ -383,8 +396,12 @@ canvas[data-cv]{width:100%;height:380px;display:block;border:1px solid var(--lin
 <section id="v-doa" data-v hidden>
  <div class="vh">
   <h1>Doa ikhtiar</h1>
-  <div class="dl" id="dlist"></div>
-  <form class="card" id="sform"><h3>Surat doa untuk Allah</h3><p class="mute">Ceritakan semuanya. Allah Maha Mendengar.</p><textarea id="st" rows="4" placeholder="Ya Allah..." required></textarea><button class="btn" style="justify-self:start">Simpan surat</button><div id="slist" class="col" style="gap:10px"></div></form>
+  <p class="mute">Doa adalah teman perjalanan hati: menguatkan saat lemah, menenangkan saat gelisah. <span id="dcount"></span>, lengkap Arab, latin dan terjemah.</p>
+  <input id="dq" type="search" placeholder="Cari doa: rezeki, sakit, tidur, ujian..." autocomplete="off" aria-label="Cari doa">
+  <div class="pills" id="dchips"></div>
+  <div class="dl" id="dlist"></div><p class="mute" id="dnone" hidden>Doa tidak ditemukan. Coba kata lain.</p>
+  <form class="card" id="sform"><h3>Surat doa untuk Allah</h3><p class="mute">Ceritakan semuanya. Allah Maha Mendengar.</p><button type="button" class="lnk" id="sttpl">Pakai template surat</button><textarea id="st" rows="6" placeholder="Ya Allah..." required></textarea><button class="btn" style="justify-self:start">Simpan surat</button><div id="slist" class="col" style="gap:10px"></div></form>
+  <form class="card" id="sdform"><h3>Surat untuk diriku</h3><p class="mute">Tulis surat untuk dirimu beberapa bulan lagi: siapa kamu hari ini, apa harapanmu, dan pesan untuk dirimu yang lebih baik nanti. Surat ini tersegel sampai tanggal yang kamu pilih.</p><label class="mute" for="sdopen">Dibuka pada tanggal</label><input type="date" id="sdopen" style="max-width:14em"><button type="button" class="lnk" id="sdtpl">Pakai template surat</button><textarea id="sdt" rows="6" placeholder="Bismillah... Untuk diriku..." required></textarea><button class="btn" style="justify-self:start">Simpan dan segel surat</button><div id="sdlist" class="col" style="gap:10px"></div></form>
  </div>
 </section>
 
@@ -419,6 +436,7 @@ canvas[data-cv]{width:100%;height:380px;display:block;border:1px solid var(--lin
    <div class="card"><h3>Cadangan data</h3><p class="mute">Data tersimpan di perangkat ini. Salin cadangan sesekali, lalu tempel di perangkat baru untuk memulihkan.</p>
     <button class="btn" id="cp" style="justify-self:start">Salin cadangan</button><textarea id="bk" rows="3" placeholder="Tempel cadangan di sini untuk memulihkan"></textarea><button class="btn ghost" id="rs" style="justify-self:start">Pulihkan dari cadangan</button><p class="mute" id="bmsg" aria-live="polite"></p></div>
   </div>
+  <div class="set" id="xset"></div>
  </div>
 </section>
 
@@ -441,6 +459,107 @@ canvas[data-cv]{width:100%;height:380px;display:block;border:1px solid var(--lin
 .guide details p{margin-top:6px}
 .legal p+p{margin-top:8px}
 </style>
+<style>
+.ayat p.ar{font-size:26px;font-weight:400;margin:4px 0}.ayat p.mute{font-size:14px;font-weight:400}
+.ayat .src{display:block;margin-top:2px}
+.asma{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.asma div{flex:none;scroll-snap-align:start;display:grid;justify-items:center;gap:0;min-width:7.4em;background:var(--card);border:1px solid var(--yline);border-radius:14px;padding:6px 10px 8px;text-align:center}
+.asma .ar{font-size:22px;line-height:1.6;text-align:center}.asma b{font-size:14px}.asma small{font-size:12px;color:var(--mute)}
+.doa{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.doa .ar{font-size:24px}
+.doa h3{font-size:16px}
+.dl{align-items:start}
+.dl>.doa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.fav{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--line);font-size:20px;line-height:1}
+.fav[aria-pressed=true]{color:#e0a800;border-color:#e0a800}
+.ban{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:12px 14px;display:grid;gap:8px;font-size:15px}
+.ban .btn{justify-self:start}
+.ban.warn{border-left-color:#e0a800}.ban.err{border-left-color:#c0392b}
+.fl{font-size:14px;color:var(--mute);font-weight:600;margin-top:4px}
+.xb{gap:8px}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:6px 0;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--teal)}
+.chk input:checked+span{color:var(--mute)}
+.xsec>summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;list-style:none}
+.xsec>summary::-webkit-details-marker{display:none}
+.xsec>summary b{font-size:17px;color:var(--ink)}
+.xsec>summary::after{content:'›';margin-left:auto;font-size:22px;color:var(--mute);transform:rotate(90deg);transition:transform .2s}
+.xsec[open]>summary::after{transform:rotate(-90deg)}
+.callout{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;display:block}.callout>*+*{margin-top:6px}
+.callout.g{background:var(--gtint);border:1px solid var(--gline)}.callout.b,.callout.w{background:var(--ytint);border:1px solid var(--yline)}.callout.r{background:color-mix(in srgb,#c0392b 8%,var(--card));border:1px solid color-mix(in srgb,#c0392b 25%,var(--card))}
+.callout h4{margin:0;font-size:16px}.callout ol,.callout ul{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.g2{display:grid;gap:8px}@media(min-width:600px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.af{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.af>div{flex:1}.af q{flex:1;quotes:none;font-weight:600}.af .btn{flex:none;padding:8px 14px;min-height:40px}
+@media(max-width:560px){.af:has(.btn){flex-direction:column}}
+.badge{display:inline-block;flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:color-mix(in srgb,#c0392b 14%,var(--card));color:#b03024;justify-self:start}
+.badge.c{background:color-mix(in srgb,#e08a00 16%,var(--card));color:#9a5b00}
+.sum{display:flex;justify-content:space-between;gap:10px;background:var(--soft);border-radius:12px;padding:12px 14px;font-weight:600}
+.sub2{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.cal button small.hd{position:absolute;top:2px;right:4px;font-size:10px;font-weight:600;opacity:.65}
+.cal button.lib,.cal button.sun{color:#c0392b}.cal button.cuti{color:#c77700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;background:var(--soft)}
+.legend i.lib{background:#f4c7c1}.legend i.cuti{background:#f6dcae}.legend i.td{box-shadow:inset 0 0 0 2px var(--teal);background:transparent}.legend i.ag{background:#e0a800;border-radius:50%}
+.ycal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(15em,1fr))}
+.ym{display:grid;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.ym>.mute{font-size:12px}
+.mc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;font-size:12px;text-align:center}
+.mc i{font-style:normal;border-radius:6px;padding:3px 0;position:relative}.mc i.dh{color:var(--mute);font-weight:700}
+.mc i.lib{background:#f4c7c1;color:#8f2418}.mc i.cuti{background:#f6dcae;color:#7a4700}.mc i.sun{color:#c0392b}
+.mc i.td{box-shadow:inset 0 0 0 2px var(--teal);font-weight:800}.mc i.ag::after{content:'';position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#e0a800}
+.hbt{border-collapse:collapse;font-size:14px}.hbt th{font-weight:600;color:var(--mute);padding:4px 6px;font-size:12px}
+.hbt td{text-align:center;padding:4px 6px;border-top:1px solid var(--line)}.hbt td.n{text-align:left;font-weight:600;min-width:9em;position:sticky;left:0;background:var(--card)}
+.hbt input{width:22px;height:22px;accent-color:var(--teal)}
+.mimg{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--soft);cursor:pointer;margin:-4px -4px 0}
+.mimg img{width:100%;height:100%;object-fit:cover}
+.mimg span{display:grid;justify-items:center;gap:4px;font-size:38px;text-align:center}.mimg small{font-size:13px;color:var(--mute)}
+.mimg em{position:absolute;left:10px;bottom:10px;background:var(--goldf);color:#3a2c00;font-style:normal;font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px}
+.mimg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mfd{grid-column:1/-2}
+@media(min-width:700px){.mf{grid-template-columns:repeat(2,minmax(0,1fr)) auto}.mf .mfd{grid-column:1/3}}
+#dq{max-width:34em}
+.g30{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.g30 i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:var(--soft);font-weight:700;font-size:14px;color:var(--mute)}
+.g30 i.on{background:var(--goldf);color:#3a2c00}.g30 i.td{box-shadow:inset 0 0 0 2px var(--teal)}
+.hr.sy{grid-template-columns:minmax(0,1fr)}.hr.sy .s{white-space:normal}
+.per a.pv,.per span.pv{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;flex:none;display:grid;place-items:center;text-decoration:none;color:var(--ink)}
+.per span.pv{border:0;background:transparent}
+.per b small{display:block;font-weight:500;font-size:13px}
+.jx{display:grid;grid-template-columns:96px minmax(0,1fr) 36px;gap:8px;align-items:center}.jx input[type=time]{padding:10px 6px}
+.filebtn{position:relative;overflow:hidden;justify-self:start;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(10,20,20,.55)}
+.modal .card{max-width:30em;width:100%;max-height:92vh;overflow:auto}
+.modal .ar{text-align:center}
+/* isi modul */
+.xv h3{margin-top:8px}
+.xv .ph h2{font-size:clamp(24px,4vw,32px);font-weight:800}.xv .ph p{color:var(--mute);margin-top:6px}
+.xv .back{color:var(--teal);font-weight:700;text-decoration:none}
+.xv .prose p{font-size:16px;line-height:1.7}
+.xv .ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.xv .small{font-size:14px}.xv .muted{color:var(--mute)}.xv .ctr{text-align:center}.ar.c{text-align:center}
+.xv .btns{display:flex;flex-wrap:wrap;gap:8px}
+.xv .btn{text-decoration:none;display:inline-flex;align-items:center}.xv .btn.sm{padding:8px 14px;min-height:40px;font-size:14px}
+.xv .tw{overflow-x:auto}.xv table{border-collapse:collapse;font-size:14px}.xv td,.xv th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.xv .navmod{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.xv .mod{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.xv .mod .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--teal)}
+.xv .mod.done .n{background:var(--teal);color:#fff}
+.xv .mod .t{flex:1;display:grid;gap:4px}.xv .mod .t span{font-size:14px;color:var(--mute)}
+.xv .amrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin-top:8px}.xv .amrow .bar{grid-column:1/-1;height:8px}
+.xv .bar.gold i{background:var(--goldf)}
+.xv .card{margin:0}
+</style>
+<section id="v-afirmasi" data-v hidden><div class="vh xv" id="x-afirmasi"></div></section>
+<section id="v-syukur" data-v hidden><div class="vh xv" id="x-syukur"></div></section>
+<section id="v-muhasabah" data-v hidden><div class="vh xv" id="x-muhasabah"></div></section>
+<section id="v-modul" data-v hidden><div class="vh xv" id="x-modul"></div></section>
+<section id="v-bonus" data-v hidden><div class="vh xv" id="x-bonus"></div></section>
+
 <section id="v-lainnya" data-v hidden>
  <div class="vh">
   <h1>Menu</h1>
@@ -455,6 +574,11 @@ canvas[data-cv]{width:100%;height:380px;display:block;border:1px solid var(--lin
    <a class="tile" href="#doa"><i>07</i><div>Doa<span>Doa ikhtiar dan surat untuk Allah</span></div></a>
    <a class="tile" href="#catatan"><i>08</i><div>Catatan dan tugas<span>Halaman bebas dan daftar tugas</span></div></a>
    <a class="tile" href="#riwayat"><i>09</i><div>Riwayat<span>Hari sebelumnya, pengaturan, cadangan</span></div></a>
+   <a class="tile" href="#afirmasi"><i>10</i><div>Afirmasi<span>Afirmasi iman per kategori dan buatanmu</span></div></a>
+   <a class="tile" href="#syukur"><i>11</i><div>Daftar syukur<span>Riwayat syukur dan tantangan 30 hari</span></div></a>
+   <a class="tile" href="#muhasabah"><i>12</i><div>Sesi muhasabah<span>Evaluasi lembut sebelum tidur dan Sayyidul Istighfar</span></div></a>
+   <a class="tile" href="#modul"><i>13</i><div>Modul 0–5<span>Panduan perjalanan ikhtiar dan 30 prompt journaling</span></div></a>
+   <a class="tile" href="#bonus"><i>14</i><div>Bonus unduhan<span>E-book 100 doa, checklist 21 hari, wallpaper</span></div></a>
   </div>
   <div class="card"><h3>Tema</h3><div class="sw" id="sw"></div></div>
   <div class="card guide"><h3>Panduan penggunaan</h3>
@@ -464,7 +588,8 @@ canvas[data-cv]{width:100%;height:380px;display:block;border:1px solid var(--lin
    <details><summary>Qur’an planner</summary><p>Journaling untuk tadabbur satu ayat. Tracker 114 surat untuk menandai surat yang sudah dibaca. Tantangan 1 hari 1 juz untuk khatam dalam 30 hari. Tilawah harian di halaman Hari Ini juga mengisi perjalanan khatam di Tracker.</p></details>
    <details><summary>Mode Ramadan</summary><p>Tanggal awal Ramadan dihitung otomatis dari kalender Hijriah Umm al-Qura. Ubah tanggalnya jika keputusan pemerintah berbeda. Target tilawah 20 halaman per hari agar khatam dalam 30 hari. Tantangan harian bisa diganti dengan tantanganmu sendiri.</p></details>
    <details><summary>Catatan dan agenda</summary><p>Di menu Catatan, pilih jenis halaman: bergaris, titik, kotak, Cornell untuk mencatat kajian, atau coret bebas untuk menulis dengan jari atau stylus. Agenda penting bisa ditambahkan di Rencana bulanan dan akan muncul di halaman Hari Ini pada tanggalnya.</p></details>
-   <details><summary>Data dan cadangan</summary><p>Catatanmu tersimpan di perangkat ini. Salin cadangan di menu Riwayat seminggu sekali, simpan di WhatsApp atau catatan, lalu tempel untuk memulihkan di HP baru.</p></details>
+   <details><summary>Data dan cadangan</summary><p>Catatanmu tersimpan di perangkat ini, privat, tidak dikirim ke server mana pun. Selalu buka dari browser yang sama dan jangan hapus data browser. Seminggu sekali simpan file cadangan atau salin cadangan di menu Riwayat, kirim ke WhatsApp atau Email milikmu sendiri, lalu pulihkan di HP baru.</p></details>
+   <details><summary>Modul panduan dan bonus</summary><p>Mulai dari Modul 0 untuk memahami alur planner ini, lalu kerjakan Modul 1 sampai 5 satu per hari. Bonus e-book 100 doa, checklist 21 hari dan wallpaper bisa diunduh di menu Bonus unduhan.</p></details>
   </div>
   <div class="card legal"><h3>Ketentuan penggunaan</h3>
    <p>Akses Ikhtiar Jalur Langit berlaku untuk penggunaan pribadi pembeli. Kamu tidak diizinkan membagikan link akses, menjual kembali, menyalin, atau mengubah isi dan desain aplikasi ini untuk tujuan apa pun tanpa izin tertulis.</p>
@@ -474,6 +599,17 @@ canvas[data-cv]{width:100%;height:380px;display:block;border:1px solid var(--lin
 </section>
 </main>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="obm" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="obh">
+ <p class="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+ <h2 id="obh" style="text-align:center">Selamat datang di Ikhtiar Jalur Langit</h2>
+ <p class="mute" style="text-align:center">Ruang kecil untuk menata niat, menjaga amalan, dan menitipkan doa-doamu. Cukup 10 menit sehari.</p>
+ <label class="fl" for="obn">Boleh tahu nama panggilanmu?</label><input id="obn" placeholder="Contoh: Aisyah" autocomplete="given-name">
+ <div class="callout"><b>Penting dibaca</b><ul><li>Isi plannermu tersimpan <b>di perangkat ini saja</b>, privat, tidak dikirim ke server mana pun.</li><li>Selalu buka dari <b>browser yang sama</b>. Jangan hapus data atau riwayat browser.</li><li>Pasang di layar utama: Android lewat menu Chrome ⋮ lalu “Tambahkan ke layar utama”, iPhone lewat Safari, tombol Bagikan, lalu “Tambah ke Layar Utama”.</li><li>Buat <b>cadangan</b> seminggu sekali di menu Riwayat.</li></ul></div>
+ <button class="btn" id="obgo">Bismillah, mulai</button>
+ <a class="lnk" id="obmod" href="#modul/0" style="text-align:center;justify-self:center">Baca panduan Modul 0 dulu</a>
+</div></div>
+
 
 <script>
 {
@@ -525,7 +661,7 @@ const fg=a=>a.map(([b,l])=>`<div class="fg"><b>${b}</b><span class="mute">${l}</
 const pills=(a,attr,on)=>a.map(([k,n,h])=>`<button class="pill${h?' hint':''}" data-${attr}="${k}" aria-pressed="${!!on(k)}">${n}${h?` <small>· ${h}</small>`:''}</button>`).join('');
 const cups=(n,attr)=>Array.from({length:8},(_,i)=>`<button class="cup" data-${attr}="${i+1}" aria-label="${i+1} gelas"><svg viewBox="0 0 40 48"><path d="M7 4h26l-4 40H11z" fill="${i<n?'#6fb8cf':'none'}" stroke="currentColor" stroke-width="2"/></svg></button>`).join('');
 
-const fresh=n=>({name:n||'',sample:false,skin:'teal',tgt:2,days:{},mimpi:[],surat:[],year:{},month:{},week:{},ram:{start:'',d:{},ch:{}},quran:[],notes:[],todo:[],surah:{},khatam:0,juz:{},agenda:{}});
+const fresh=n=>({name:n||'',sample:false,skin:'teal',tgt:2,days:{},mimpi:[],surat:[],year:{},month:{},week:{},ram:{start:'',d:{},ch:{}},quran:[],notes:[],todo:[],surah:{},khatam:0,juz:{},agenda:{},x:{}});
 const blank=()=>({niat:'',todo:[{t:'',d:false},{t:'',d:false},{t:'',d:false}],sh:{},am:{},hal:0,mood:'',doa:'',jad:[],sy:['','',''],mq:['','','',''],air:0,tdr:0,rate:0,note:'',sp:{},st:''});
 function seed(){let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;
  const s=Object.assign(fresh('Aisyah'),{sample:true});
@@ -583,20 +719,18 @@ function upd(){const e=day(cur),p=score(e),n=SH.filter(([k])=>e.sh[k]).length;
 function renderJad(){const e=day(cur);$('#jad').innerHTML=e.jad.map((x,j)=>`<div class="jr"><input type="checkbox" class="ck" data-jd="${j}" ${x.d?'checked':''} aria-label="Selesai"><input type="time" data-jj="${j}" value="${esc(x.j)}" aria-label="Jam"><input data-ja="${j}" value="${esc(x.a)}" placeholder="Aktivitas" aria-label="Aktivitas"><button class="x" data-jx="${j}" aria-label="Hapus">×</button></div>`).join('')||'<p class="mute">Belum ada jadwal.</p>'}
 function renderToday(){const e=day(cur),i=Math.abs(dnum(cur)),wd=pd(cur).getDay();
  $('#dt').textContent=fmt(cur,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- let h='';try{h=new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(pd(cur))}catch(x){}
+ const h=hijS(cur);
  $('#hj').textContent=h;$('#dpick').value=cur;$('#dpick').max=today;
  $('#hi').textContent=(cur===today?'Assalamu’alaikum, ':'Catatanmu hari itu, ')+(S.name||'Kak');
  $('#nx').disabled=cur>=today;
- $('#ay').textContent='“'+AY[i%AY.length][0]+'”';$('#ayr').textContent=AY[i%AY.length][1];
- $('#af').textContent=AF[i%AF.length];$('#afm').textContent=AFM[i%AFM.length];
- $('#niat').value=e.niat;$('#doa').value=e.doa;$('#dnote').value=e.note;
+  $('#niat').value=e.niat;$('#doa').value=e.doa;$('#dnote').value=e.note;
  $('#todo').innerHTML=e.todo.map((x,j)=>`<div class="row"><input type="checkbox" data-td="${j}" ${x.d?'checked':''} aria-label="Selesai"><input data-tt="${j}" value="${esc(x.t)}" placeholder="Prioritas ${j+1}" aria-label="Prioritas ${j+1}"></div>`).join('');
  $('#surp').innerHTML=pills(SP.map(([k,n])=>[k,n,k==='kahf'&&wd===5?'hari Jumat':k==='mulk'?'sebelum tidur':'']),'sp',k=>e.sp[k]);
  $('#syk').innerHTML=e.sy.map((x,j)=>`<input data-sy="${j}" value="${esc(x)}" placeholder="Alhamdulillah, ..." aria-label="Syukur ${j+1}">`).join('');
  $('#mq').innerHTML=MQ.map((q,j)=>`<label class="mute" for="mq${j}">${q}</label><textarea id="mq${j}" data-mq="${j}" rows="2">${esc(e.mq[j])}</textarea>`).join('');
  {const n=dnum(cur)-dnum(S.ram.start)+1,b=$('#ramb');b.hidden=!(n>=1&&n<=30);b.textContent=`Hari ke-${n} Ramadan · buka checklist Ramadan ›`;b.onclick=()=>{rd=n}}
  {const a=S.agenda[cur];$('#agh').hidden=!a;$('#agh').textContent=a?'Agenda hari ini: '+a:''}
- renderJad();upd()}
+ renderJad();upd();renderTodayX()}
 $('#stars').innerHTML=SH.map(([k,n])=>`<button class="st" data-sh="${k}" aria-pressed="false">${star}${n}</button>`).join('');
 $('#amal').innerHTML=pills(AM,'am',()=>0);$('#sunnah').innerHTML=pills(SN,'am',()=>0);
 $('#mood').innerHTML=MOOD.map(m=>`<button class="pill" data-mood="${m}" aria-pressed="false">${face(m)}${m}</button>`).join('');
@@ -620,7 +754,7 @@ vh.addEventListener('input',ev=>{const t=ev.target,e=day(cur),d=t.dataset;
  upd()});
 
 /* ---------- Tracker ---------- */
-function renderTr(){const ks=[];for(let i=29;i>=0;i--)ks.push(add(today,-i));
+function renderTr0(){const ks=[];for(let i=29;i>=0;i--)ks.push(add(today,-i));
  const rows=[['Sholat 5 waktu',e=>SH.filter(([k])=>e.sh[k]).length/5],['Sholat sunnah',e=>Math.min(3,sunC(e))/3],['Tahajud',e=>e.am.tahajud?1:0],['Dhuha',e=>e.am.dhuha?1:0],['Tilawah',e=>Math.min(1,e.hal/S.tgt)],...AM.map(([k,n])=>[n,e=>e.am[k]?1:0]),['Minum air',e=>e.air/8],['Tidur cukup',e=>Math.min(1,e.tdr/7)],['Syukur',e=>e.sy.filter(x=>x.trim()).length/3],['Muhasabah',e=>e.mq.filter(x=>x.trim()).length>=2?1:0]];
  $('#grid').innerHTML='<tr><th></th>'+ks.map(k=>`<th>${pd(k).getDate()}</th>`).join('')+'</tr>'+rows.map(([n,f])=>'<tr><td class="n">'+n+'</td>'+ks.map(k=>{const e=S.days[k],v=e?f(e):0;return `<td class="c" title="${fmt(k,{day:'numeric',month:'short'})}" style="background:color-mix(in srgb,var(--heat) ${Math.round(v*100)}%,var(--soft))"></td>`}).join('')+'</tr>').join('');
  {const sc=$('#grid').parentElement;sc.scrollLeft=sc.scrollWidth}
@@ -640,17 +774,17 @@ const mo=()=>{const m=S.month[rm]=S.month[rm]||{t:[],r:['','']};while(m.t.length
 const wk=()=>{const w=S.week[rw]=S.week[rw]||{t:blanks(3),r:['','','']};w.d=w.d||Array(7).fill('');w.n=w.n||'';w.rate=w.rate||0;return w};
 const tgt=(a,x)=>a.map((o,j)=>`<div class="row"><input type="checkbox" data-${x}d="${j}" ${o.d?'checked':''} aria-label="Tercapai"><input data-${x}t="${j}" value="${esc(o.t)}" placeholder="Prioritas ${j+1}" aria-label="Prioritas ${j+1}"></div>`).join('');
 const avgOf=ks=>{const a=ks.filter(k=>score(S.days[k])>0);return[a.length,a.length?Math.round(a.reduce((s,k)=>s+score(S.days[k]),0)/a.length*100):0]};
-function renderRen(){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===rt));const B=$('#rbody');
+function renderRen0(){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===rt));const B=$('#rbody');
  if(rt==='th'){const y=yr();$('#rl').textContent='Tahun '+ry;
   B.innerHTML=`<div class="card"><label class="mute" for="yw">Satu kata untuk tahun ini</label><input id="yw" data-yw="1" value="${esc(y.w)}" placeholder="Contoh: Istiqamah"></div><div class="areas">${AR.map(([k,n,h])=>{const a=y.a[k]||{t:'',d:false};return `<div class="card"><div class="ch"><h3>${n}</h3><label class="row mute" style="gap:8px"><input type="checkbox" data-yad="${k}" ${a.d?'checked':''}>Tercapai</label></div><textarea data-yat="${k}" rows="3" placeholder="${h}" aria-label="Target ${n}">${esc(a.t)}</textarea></div>`}).join('')}</div><div class="card"><h3>Fokus tiap bulan</h3><div class="m12">${y.m.map((v,i)=>`<label>${new Date(ry,i,1).toLocaleDateString('id-ID',{month:'long'})}<textarea data-ym="${i}" rows="2">${esc(v)}</textarea></label>`).join('')}</div></div>`}
  else if(rt==='bl'){const m=mo(),[Y,M]=rm.split('-').map(Number),f=new Date(Y,M-1,1),nd=new Date(Y,M,0).getDate(),off=(f.getDay()+6)%7,ks=Array.from({length:nd},(_,i)=>rm+'-'+pad(i+1)),[c,av]=avgOf(ks),hal=ks.reduce((a,k)=>a+(S.days[k]?.hal||0),0),ag=ks.filter(k=>S.agenda[k]);
   $('#rl').textContent=f.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
-  B.innerHTML=`<div class="cols"><div class="col"><div class="card"><div class="ch"><h3>Kalender ikhtiar</h3><span class="mute">${c} hari terisi · rata-rata ${av}% · ${hal} hal</span></div><div class="cal">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>`<span class="h">${d}</span>`).join('')}${'<span></span>'.repeat(off)}${ks.map((k,i)=>`<button ${k>today?`data-agp="${k}"`:`data-go="${k}"`} class="${k===today?'t':''}${S.agenda[k]?' a':''}" style="${k>today?'background:var(--soft)':heat(k)}" aria-label="${fmt(k,{day:'numeric',month:'long'})}${S.agenda[k]?', ada agenda':''}">${i+1}</button>`).join('')}</div><p class="mute">Ketuk tanggal yang sudah lewat untuk membuka catatannya, atau tanggal mendatang untuk menambah agenda. Titik kuning berarti ada agenda.</p></div><div class="card"><h3>Agenda bulan ini</h3>${ag.map(k=>`<div class="row"><span class="agd">${fmt(k,{weekday:'short',day:'numeric'})}</span><input data-ag="${k}" value="${esc(S.agenda[k])}" aria-label="Agenda ${fmt(k,{day:'numeric',month:'long'})}"><button class="x" data-agx="${k}" aria-label="Hapus agenda">×</button></div>`).join('')||'<p class="mute">Belum ada agenda.</p>'}<div class="agf"><input type="date" id="agd" min="${ks[0]}" max="${ks[nd-1]}" aria-label="Tanggal agenda"><input id="agt" placeholder="Contoh: kajian pekanan, arisan, ulang tahun Ibu" aria-label="Isi agenda"><button class="btn" id="aga">Tambah</button></div></div></div><div class="col"><div class="card"><h3>5 prioritas bulan ini</h3>${tgt(m.t,'m')}</div><div class="card"><h3>Catatan bulan ini</h3><textarea data-mn="1" rows="3" aria-label="Catatan bulan ini">${esc(m.n)}</textarea></div><div class="card"><h3>Review bulan</h3><label class="mute" for="mr0">Alhamdulillah, yang berjalan baik</label><textarea id="mr0" data-mr="0" rows="2">${esc(m.r[0])}</textarea><label class="mute" for="mr1">Yang ingin kuperbaiki bulan depan</label><textarea id="mr1" data-mr="1" rows="2">${esc(m.r[1])}</textarea></div></div></div>`}
+  B.innerHTML=`<div class="cols"><div class="col"><div class="card"><div class="ch"><h3>Kalender ikhtiar</h3><span class="mute">${c} hari terisi · rata-rata ${av}% · ${hal} hal</span></div><div class="cal">${['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>`<span class="h">${d}</span>`).join('')}${'<span></span>'.repeat(off)}${ks.map((k,i)=>`<button ${k>today?`data-agp="${k}"`:`data-go="${k}"`} class="${k===today?'t':''}${S.agenda[k]?' a':''}${lcls(k)}" style="${k>today?'background:var(--soft)':heat(k)}" aria-label="${fmt(k,{day:'numeric',month:'long'})}${S.agenda[k]?', ada agenda':''}">${i+1}${hd(k)}</button>`).join('')}</div><p class="mute">Ketuk tanggal yang sudah lewat untuk membuka catatannya, atau tanggal mendatang untuk menambah agenda. Titik kuning berarti ada agenda.</p></div><div class="card"><h3>Agenda bulan ini</h3>${ag.map(k=>`<div class="row"><span class="agd">${fmt(k,{weekday:'short',day:'numeric'})}</span><input data-ag="${k}" value="${esc(S.agenda[k])}" aria-label="Agenda ${fmt(k,{day:'numeric',month:'long'})}"><button class="x" data-agx="${k}" aria-label="Hapus agenda">×</button></div>`).join('')||'<p class="mute">Belum ada agenda.</p>'}<div class="agf"><input type="date" id="agd" min="${ks[0]}" max="${ks[nd-1]}" aria-label="Tanggal agenda"><input id="agt" placeholder="Contoh: kajian pekanan, arisan, ulang tahun Ibu" aria-label="Isi agenda"><button class="btn" id="aga">Tambah</button></div></div></div><div class="col"><div class="card"><h3>5 prioritas bulan ini</h3>${tgt(m.t,'m')}</div><div class="card"><h3>Catatan bulan ini</h3><textarea data-mn="1" rows="3" aria-label="Catatan bulan ini">${esc(m.n)}</textarea></div><div class="card"><h3>Review bulan</h3><label class="mute" for="mr0">Alhamdulillah, yang berjalan baik</label><textarea id="mr0" data-mr="0" rows="2">${esc(m.r[0])}</textarea><label class="mute" for="mr1">Yang ingin kuperbaiki bulan depan</label><textarea id="mr1" data-mr="1" rows="2">${esc(m.r[1])}</textarea></div></div></div>`}
  else{const w=wk(),ks=Array.from({length:7},(_,i)=>add(rw,i)),[,av]=avgOf(ks),full=ks.filter(k=>S.days[k]&&SH.every(([q])=>S.days[k].sh[q])).length,hal=ks.reduce((a,k)=>a+(S.days[k]?.hal||0),0);
   $('#rl').textContent=fmt(rw,{day:'numeric',month:'short'})+' – '+fmt(ks[6],{day:'numeric',month:'short',year:'numeric'});
   B.innerHTML=`<div class="figs">${fg([[av+'%','rata-rata ikhtiar'],[full+'/7','hari sholat lengkap'],[hal,'halaman tilawah']])}</div><div class="wds">${ks.map((k,i)=>`<div class="card wd"><button class="wdh" data-go="${k}" ${k>today?'disabled':''}>${fmt(k,{weekday:'long',day:'numeric',month:'short'})}<i style="${heat(k)}"></i></button><textarea data-wd="${i}" rows="3" placeholder="Rencana hari ini" aria-label="Rencana ${fmt(k,{weekday:'long'})}">${esc(w.d[i])}</textarea></div>`).join('')}<div class="card wd"><b style="min-height:32px">Catatan dan pengingat</b><textarea data-wn="1" rows="3" aria-label="Catatan minggu ini">${esc(w.n)}</textarea></div></div><div class="cols"><div class="card"><h3>3 target minggu ini</h3>${tgt(w.t,'w')}</div><div class="card"><h3>Review mingguan</h3><span class="sub">Bagaimana minggu ini?</span><div class="rate">${[1,2,3,4,5].map(n=>`<button class="rt${n<=w.rate?' on':''}" data-wrate="${n}" aria-label="Nilai ${n} dari 5">${n}</button>`).join('')}<span class="mute">1 berat, 5 sangat baik</span></div>${WQ.map((q,j)=>`<label class="mute" for="wr${j}">${q}</label><textarea id="wr${j}" data-wr="${j}" rows="2">${esc(w.r[j])}</textarea>`).join('')}</div></div>`}}
 $('#seg').onclick=ev=>{const b=ev.target.closest('[data-tab]');if(b){rt=b.dataset.tab;renderRen()}};
-const shift=dir=>{if(rt==='th')ry+=dir;else if(rt==='bl'){const[Y,M]=rm.split('-').map(Number),d=new Date(Y,M-1+dir,1);rm=d.getFullYear()+'-'+pad(d.getMonth()+1)}else rw=add(rw,7*dir);renderRen()};
+const shift=dir=>{if(rt==='kl')ky+=dir;else if(rt==='th')ry+=dir;else if(rt==='bl'){const[Y,M]=rm.split('-').map(Number),d=new Date(Y,M-1+dir,1);rm=d.getFullYear()+'-'+pad(d.getMonth()+1)}else rw=add(rw,7*dir);renderRen()};
 $('#rp').onclick=()=>shift(-1);$('#rn').onclick=()=>shift(1);
 $('#rbody').addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.wrate){const w=wk();w.rate=w.rate===+d.wrate?0:+d.wrate;save();renderRen()}
@@ -672,7 +806,7 @@ const rday=n=>(S.ram.d[n]=S.ram.d[n]||{c:{},tgt:'',ref:''});
 const rget=(n,[k,,s])=>{const e=s==='r'?S.ram.d[n]:S.days[rdate(n)];return !!(e&&(s==='r'?e.c&&e.c[k]:s==='s'?e.sh[k]:e.am[k]))};
 const rpct=n=>(RI.filter(it=>rget(n,it)).length+((S.days[rdate(n)]?.hal||0)>=20?1:0))/(RI.length+1);
 const rtxt=n=>S.ram.ch[n]||CH[n-1];
-function renderRam(){const n=dnum(today)-dnum(S.ram.start)+1;if(!rd)rd=n>=1&&n<=30?n:1;
+function renderRam0(){const n=dnum(today)-dnum(S.ram.start)+1;if(!rd)rd=n>=1&&n<=30?n:1;
  let hy='';try{hy=new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura',{year:'numeric'}).format(pd(S.ram.start))}catch(x){}
  $('#rt').textContent='Ramadan '+hy;
  $('#rs2').textContent=n<1?`Insya Allah dimulai ${fmt(S.ram.start,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${1-n} hari lagi. Siapkan targetmu dari sekarang.`:n<=30?`Hari ke-${n}. Setiap hari adalah kesempatan.`:'Ramadan telah berlalu. Semoga Allah menerima amalan kita.';
@@ -712,15 +846,14 @@ $('#sreset').onclick=ev=>{if(sure(ev.target)){if(Object.keys(S.surah).length===1
 $('#jreset').onclick=ev=>{if(sure(ev.target)){S.juz={};ev.target.classList.remove('sure');ev.target.textContent=ev.target.dataset.t;save();renderQ()}};
 
 /* ---------- Mimpi ---------- */
-function renderMimpi(){$('#mlist').innerHTML=S.mimpi.map(m=>{const dn=m.l.filter(x=>x.d).length;return `<div class="card mi" data-m="${m.id}"><div class="ch"><h3>${esc(m.j)}</h3><span class="mute">${dn}/${m.l.length}</span></div>${m.n?`<p class="mute">Niat: ${esc(m.n)}</p>`:''}<div class="bar"><i style="width:${m.l.length?dn/m.l.length*100:0}%"></i></div>${m.l.map((x,j)=>`<div class="row"><input type="checkbox" data-ml="${j}" ${x.d?'checked':''} id="m${m.id}l${j}"><label for="m${m.id}l${j}">${esc(x.t)}</label></div>`).join('')}<form class="row" data-ma><input placeholder="Langkah konkret minggu ini" aria-label="Langkah baru" required><button class="btn">Tambah</button></form><button class="del" data-md>Hapus mimpi</button></div>`}).join('')||'<p class="mute">Belum ada mimpi. Tulis satu di atas.</p>'}
-$('#mform').onsubmit=ev=>{ev.preventDefault();S.mimpi.push({id:Date.now(),j:$('#mj').value.trim(),n:$('#mn').value.trim(),l:[]});$('#mj').value=$('#mn').value='';save();renderMimpi()};
+function renderMimpi0(){$('#mlist').innerHTML=S.mimpi.map(m=>{const dn=m.l.filter(x=>x.d).length;return `<div class="card mi" data-m="${m.id}"><div class="ch"><h3>${esc(m.j)}</h3><span class="mute">${dn}/${m.l.length}</span></div>${m.n?`<p class="mute">Niat: ${esc(m.n)}</p>`:''}<div class="bar"><i style="width:${m.l.length?dn/m.l.length*100:0}%"></i></div>${m.l.map((x,j)=>`<div class="row"><input type="checkbox" data-ml="${j}" ${x.d?'checked':''} id="m${m.id}l${j}"><label for="m${m.id}l${j}">${esc(x.t)}</label></div>`).join('')}<form class="row" data-ma><input placeholder="Langkah konkret minggu ini" aria-label="Langkah baru" required><button class="btn">Tambah</button></form><button class="del" data-md>Hapus mimpi</button></div>`}).join('')||'<p class="mute">Belum ada mimpi. Tulis satu di atas.</p>'}
+$('#mform').onsubmit=ev=>{ev.preventDefault();S.mimpi.push({id:Date.now(),j:$('#mj').value.trim(),n:$('#mn').value.trim(),k:$('#mk').value,tg:$('#mt').value.trim(),doa:$('#md').value.trim(),l:[]});$('#mj').value=$('#mn').value=$('#mt').value=$('#md').value='';save();renderMimpi()};
 const ml=$('#mlist');
 ml.addEventListener('change',ev=>{const c=ev.target.closest('[data-m]');if(!c||ev.target.dataset.ml==null)return;const m=S.mimpi.find(x=>x.id==c.dataset.m);m.l[+ev.target.dataset.ml].d=ev.target.checked;save();renderMimpi()});
 ml.addEventListener('submit',ev=>{ev.preventDefault();const c=ev.target.closest('[data-m]'),m=S.mimpi.find(x=>x.id==c.dataset.m),v=ev.target.querySelector('input').value.trim();if(v){m.l.push({t:v,d:false});save();renderMimpi()}});
 ml.addEventListener('click',ev=>{const b=ev.target.closest('[data-md]');if(b&&sure(b)){S.mimpi=S.mimpi.filter(x=>x.id!=b.closest('[data-m]').dataset.m);save();renderMimpi()}});
 
 /* ---------- Doa ---------- */
-$('#dlist').innerHTML=DOA.map(([n,a,l,t,s])=>`<div class="card"><div class="ch"><h3>${n}</h3><span class="src">${s}</span></div><p class="ar">${a}</p><p><i>${l}</i></p><p class="mute">${t}</p></div>`).join('');
 function renderSurat(){$('#slist').innerHTML=S.surat.slice().reverse().map(x=>`<div class="letter"><span class="mute">${fmt(x.d,{day:'numeric',month:'long',year:'numeric'})}</span><p>${esc(x.t)}</p></div>`).join('')}
 $('#sform').onsubmit=ev=>{ev.preventDefault();const v=$('#st').value.trim();if(!v)return;S.surat.push({d:today,t:v});$('#st').value='';save();renderSurat()};
 
@@ -759,7 +892,7 @@ $('#tdl').addEventListener('click',ev=>{const b=ev.target.closest('[data-tdx]');
 $('#tdclr').onclick=()=>{S.todo=S.todo.filter(o=>!o.d);save();renderN()};
 
 /* ---------- Riwayat dan pengaturan ---------- */
-function renderRw(){const ks=Object.keys(S.days).filter(k=>k<=today&&score(S.days[k])>0).sort().reverse();
+function renderRw0(){const ks=Object.keys(S.days).filter(k=>k<=today&&score(S.days[k])>0).sort().reverse();
  $('#hlist').innerHTML=ks.map(k=>{const e=S.days[k],p=score(e);return `<button class="hr" data-go="${k}"><span class="ic">${stk(e.st)}</span><span><b>${fmt(k,{weekday:'long',day:'numeric',month:'short'})}</b><span class="s">${esc(e.sy.find(x=>x.trim())||e.niat||'')}</span></span><span class="bar"><i style="width:${p*100}%"></i></span><b>${Math.round(p*100)}%</b></button>`}).join('')||'<p class="mute">Belum ada catatan.</p>';
  $('#nm').value=S.name||'';$('#tgt').value=S.tgt}
 $('#hlist').onclick=goDay;
@@ -775,16 +908,511 @@ function applySkin(){const r=document.documentElement,k=SK.find(x=>x[0]===S.skin
 function renderSw(){$('#cvn').value=S.name||'';$('#cvs').innerHTML=STK.map(x=>svg(x[2])).join('');$('#sw').innerHTML=SK.map(([k,n,c,c2])=>`<button data-sk="${k}" aria-pressed="${(S.skin||'teal')===k}"><i style="background:linear-gradient(135deg,${c} 50%,${c2} 50%)"></i>${n}</button>`).join('')}
 $('#sw').onclick=ev=>{const b=ev.target.closest('[data-sk]');if(b){S.skin=b.dataset.sk;applySkin();save();renderSw()}};
 
+
+/* ---------- Isi lengkap: data ---------- */
+const BONUS = {
+semua: 'https://drive.google.com/drive/folders/10gnpFTA_tl7ZHcS99xUcq9NUrS1wA81u',
+pdfDoa: 'https://drive.google.com/file/d/1UBPZhv0-B_mq0pCTvtaiUKIOnzIP3fUX/view',
+checklist: [
+['Rose Gold', 'https://drive.google.com/file/d/1LqK3PI0VhFxV0DHT9XiNZT_agMLJ-5Bx/view'],
+['Sage Green', 'https://drive.google.com/file/d/1TD1apN4Vsp72snsL5NXD5Pm2OqYHiSGY/view'],
+['Navy Gold', 'https://drive.google.com/file/d/1hFVK6LxjF2bCs1l5fx8_jF7NGDPaj1jG/view'],
+['Lavender', 'https://drive.google.com/file/d/1Hpcu7j3hRTX5kdA1xjYfeLSteesnjh2a/view']
+],
+wallpaper: 'https://drive.google.com/drive/folders/1dowfsHm3GAcGlxaUOlWhoaZXXFfwGMg1'
+};
+const JADWAL_DEF = [
+['03:00','Qiyamullail & Istighfar','Bismillah, aku bangun untuk mendekat kepada-Mu.'],
+['04:00','Shalat Subuh + Dzikir Pagi',''],
+['05:00','Tilawah & Doa Pagi',''],
+['06:00','Olahraga / Journaling Pagi',''],
+['07:00','Sarapan + Persiapan',''],
+['08:00','Shalat Dhuha + Mulai Kerja/Belajar',''],
+['12:00','Shalat Dzuhur + Istirahat',''],
+['15:00','Shalat Ashar + Produktif',''],
+['18:00','Shalat Maghrib + Dzikir Petang',''],
+['19:00','Shalat Isya + Belajar/Konten',''],
+['21:00','Muhasabah + Baca Doa Penutup','']
+];
+const AMW = ['Shalat Tahajud min. 2x seminggu','Puasa sunnah (Senin/Kamis)','Sedekah walau kecil tapi rutin','Membaca Al-Quran lebih banyak dari biasanya','Muhasabah mingguan (isi Refleksi Mingguan)','Silaturahmi dengan keluarga/sahabat','Membersihkan hati dari iri, dengki, sakit hati','Menulis doa-doa khusus yang sedang diharapkan'];
+const AMB = ['Puasa Ayyamul Bidh (13–15 Hijriah)','Sedekah besar sesuai kemampuan','Evaluasi hubungan dengan Allah dan manusia','Menentukan niat & target ibadah bulan depan','Memperbanyak doa di waktu mustajab','Membaca kisah Nabi/ulama untuk tambah iman','Membersihkan rumah sambil berdzikir','Isi Refleksi Bulanan & Surat untuk Diriku'];
+const AFKU_DEF = [
+'Aku bergerak dengan niat yang benar. Allah melihat setiap ikhtiarku.',
+'Setiap doa yang kupanjatkan, Allah dengar dengan sempurna.',
+'Aku memulai hari ini dengan bismillah, karena setiap langkahku membutuhkan pertolongan Allah.',
+'Aku tidak harus sempurna; aku hanya perlu terus berikhtiar dengan hati yang jujur.',
+'Allah melihat prosesku, bahkan ketika orang lain tidak melihatnya.',
+'Rezekiku tidak akan tertukar, dan tugasku adalah menjemputnya dengan cara yang halal dan baik.',
+'Aku boleh lelah, tapi aku tidak sendirian; Allah selalu dekat.',
+'Setiap langkah kecil yang konsisten adalah bagian dari ikhtiar besar yang Allah nilai.',
+'Aku memilih tenang, karena hasil akhir berada dalam genggaman Allah.',
+'Aku belajar menerima takdir dengan lapang, sambil tetap memperbaiki usaha.',
+'Hatiku kuat karena aku punya doa, sabar, dan tawakkal.',
+'Hari ini aku bergerak perlahan, penuh niat baik, dan percaya bahwa Allah membimbing jalanku.'
+];
+const ASMA = [
+['اللَّهُ','Allah','Nama Agung'],['الرَّحْمَٰنُ','Ar-Rahman','Maha Pengasih'],['الرَّحِيمُ','Ar-Rahim','Maha Penyayang'],
+['الْمَلِكُ','Al-Malik','Maha Merajai'],['الْقُدُّوسُ','Al-Quddus','Maha Suci'],['السَّلَامُ','As-Salam','Maha Memberi Keselamatan'],
+['الْمُؤْمِنُ',"Al-Mu'min",'Maha Memberi Keamanan'],['الْعَزِيزُ',"Al-'Aziz",'Maha Perkasa'],['الْغَفَّارُ','Al-Ghaffar','Maha Pengampun'],
+['الْوَهَّابُ','Al-Wahhab','Maha Pemberi Karunia']
+];
+const AYT = [
+{ar:'وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا',la:'Wa man yattaqillāha yaj‘al lahū makhrajā.',tr:'Dan barangsiapa bertakwa kepada Allah, niscaya Dia akan membukakan jalan keluar baginya.',ref:'QS. At-Thalaq: 2'},
+{ar:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',la:'Wa man yatawakkal ‘alallāhi fa huwa ḥasbuh.',tr:'Dan barangsiapa bertawakal kepada Allah, niscaya Allah akan mencukupkan (keperluan)nya.',ref:'QS. At-Thalaq: 3'},
+{ar:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا',la:'Fa inna ma‘al-‘usri yusrā. Inna ma‘al-‘usri yusrā.',tr:'Maka sesungguhnya bersama kesulitan ada kemudahan. Sesungguhnya bersama kesulitan ada kemudahan.',ref:'QS. Al-Insyirah: 5–6'},
+{ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',la:'Alā bidzikrillāhi taṭma’innul-qulūb.',tr:'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.',ref:"QS. Ar-Ra'd: 28"},
+{ar:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',la:'Lā yukallifullāhu nafsan illā wus‘ahā.',tr:'Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.',ref:'QS. Al-Baqarah: 286'},
+{ar:'وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ',la:'Wa an laisa lil-insāni illā mā sa‘ā.',tr:'Dan bahwa manusia hanya memperoleh apa yang telah diusahakannya.',ref:'QS. An-Najm: 39'},
+{ar:'ادْعُونِي أَسْتَجِبْ لَكُمْ',la:'Ud‘ūnī astajib lakum.',tr:'Berdoalah kepada-Ku, niscaya akan Aku perkenankan bagimu.',ref:'QS. Ghafir: 60'},
+{ar:'لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ',la:'La’in syakartum la’azīdannakum.',tr:'Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.',ref:'QS. Ibrahim: 7'},
+{ar:'إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ',la:'Innallāha lā yughayyiru mā biqaumin ḥattā yughayyirū mā bi’anfusihim.',tr:'Sesungguhnya Allah tidak akan mengubah keadaan suatu kaum sebelum mereka mengubah keadaan diri mereka sendiri.',ref:"QS. Ar-Ra'd: 11"},
+{ar:'وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ',la:'Wa idzā sa’alaka ‘ibādī ‘annī fa innī qarīb, ujību da‘watad-dā‘i idzā da‘ān.',tr:'Dan apabila hamba-hamba-Ku bertanya kepadamu tentang Aku, maka sesungguhnya Aku dekat. Aku mengabulkan permohonan orang yang berdoa apabila dia berdoa kepada-Ku.',ref:'QS. Al-Baqarah: 186'}
+];
+const DOAL = [
+{i:'p1',c:'Doa Pagi',t:'Doa Bangun Tidur',ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',la:'Alhamdulillāhilladzī aḥyānā ba‘da mā amātanā wa ilaihin-nusyūr.',tr:'Segala puji bagi Allah yang telah menghidupkan kami kembali setelah mematikan kami, dan kepada-Nya kami akan kembali.',w:'Saat bangun tidur, sebelum memulai aktivitas pagi.'},
+{i:'p2',c:'Doa Pagi',t:'Doa Memulai Aktivitas (Bismillah)',ar:'بِسْمِ اللَّهِ',la:'Bismillāh.',tr:'Dengan menyebut nama Allah. Semoga setiap langkah hari ini dimulai dengan pertolongan, penjagaan, dan keberkahan dari-Nya.',w:'Sebelum memulai aktivitas apa pun: membuka hari, bekerja, belajar, atau menjalankan ikhtiar.'},
+{i:'p3',c:'Doa Pagi',t:'Doa Memohon Ilmu yang Bermanfaat',ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا',la:'Allāhumma innī as’aluka ‘ilman nāfi‘ā, wa rizqan ṭayyibā, wa ‘amalan mutaqabbalā.',tr:'Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.',w:'Pagi hari setelah shalat Subuh, sebelum belajar, bekerja, atau memulai agenda utama.'},
+{i:'m1',c:'Doa Malam',t:'Doa Sebelum Tidur',ar:'بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوتُ',la:'Bismika Allāhumma aḥyā wa amūt.',tr:'Dengan nama-Mu, ya Allah, aku hidup dan aku mati.',w:'Saat sudah berbaring di tempat tidur, sebelum memejamkan mata.'},
+{i:'m2',c:'Doa Malam',t:'Sayyidul Istighfar',ar:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',la:'Allāhumma anta rabbī lā ilāha illā anta, khalaqtanī wa anā ‘abduka, wa anā ‘alā ‘ahdika wa wa‘dika mastaṭa‘tu, a‘ūdzu bika min syarri mā ṣana‘tu, abū’u laka bini‘matika ‘alayya, wa abū’u bidzanbī, faghfir lī, fa innahū lā yaghfirudz-dzunūba illā anta.',tr:'Ya Allah, Engkau adalah Rabbku, tidak ada Tuhan selain Engkau. Engkau menciptakanku dan aku adalah hamba-Mu. Aku berusaha menepati janji dan ikatanku kepada-Mu semampuku. Aku berlindung kepada-Mu dari keburukan yang telah aku lakukan. Aku mengakui nikmat-Mu kepadaku, dan aku mengakui dosaku. Maka ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau.',w:'Setelah muhasabah, sebelum tidur, untuk menutup hari dengan taubat.'},
+{i:'m3',c:'Doa Malam',t:'Doa Tawakkal sebelum Tidur',ar:'اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ',la:'Allāhumma aslamtu nafsī ilaika, wa fawwaḍtu amrī ilaika, wa wajjahtu wajhī ilaika, wa alja’tu ẓahrī ilaika, raghbatan wa rahbatan ilaika, lā malja’a wa lā manjā minka illā ilaika, āmantu bikitābikalladzī anzalta, wa binabiyyikalladzī arsalta.',tr:'Ya Allah, aku menyerahkan diriku kepada-Mu, aku pasrahkan urusanku kepada-Mu, aku hadapkan wajahku kepada-Mu, dan aku sandarkan punggungku kepada-Mu, dengan harap dan takut kepada-Mu. Tidak ada tempat berlindung dan menyelamatkan diri dari-Mu kecuali kepada-Mu. Aku beriman kepada kitab-Mu yang Engkau turunkan dan kepada Nabi-Mu yang Engkau utus.',w:'Paling akhir sebelum tidur, setelah semua urusan hari ini diserahkan kepada Allah.'},
+{i:'i1',c:'Doa Ikhtiar',t:'Doa Memohon Kemudahan Urusan',ar:'رَبِّ يَسِّرْ وَلَا تُعَسِّرْ، رَبِّ تَمِّمْ بِالْخَيْرِ',la:'Rabbi yassir wa lā tu‘assir, rabbi tammim bil-khair.',tr:'Ya Rabb, mudahkanlah dan jangan Engkau persulit. Ya Rabb, sempurnakanlah urusanku dengan kebaikan.',w:'Sebelum memulai pekerjaan, belajar, jualan, meeting, atau ikhtiar penting.'},
+{i:'i2',c:'Doa Ikhtiar',t:'Doa Tawakkal kepada Allah',ar:'حَسْبِيَ اللَّهُ لَا إِلٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ',la:'Ḥasbiyallāhu lā ilāha illā huwa, ‘alaihi tawakkaltu, wa huwa rabbul-‘arsyil-‘aẓīm.',tr:'Cukuplah Allah bagiku. Tidak ada Tuhan selain Dia. Hanya kepada-Nya aku bertawakkal, dan Dia adalah Rabb pemilik ‘Arsy yang agung.',w:'Saat sudah berusaha semampunya, ketika menunggu hasil, atau ingin menyerahkan urusan kepada Allah.'},
+{i:'i3',c:'Doa Ikhtiar',t:'Doa Pembuka Ikhtiar (Lapangkan Dada)',ar:'رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي',la:'Rabbisyraḥ lī ṣadrī, wa yassir lī amrī.',tr:'Ya Rabbku, lapangkanlah dadaku, dan mudahkanlah urusanku. (QS. Ṭāhā: 25–26)',w:'Saat memulai ikhtiar baru, atau ketika hati terasa sesak dan ragu.'},
+{i:'r1',c:'Rezeki & Keberkahan',t:'Doa Meminta Rezeki Halal',ar:'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',la:'Allāhummakfinī biḥalālika ‘an ḥarāmik, wa aghninī bifaḍlika ‘amman siwāk.',tr:'Ya Allah, cukupkanlah aku dengan yang halal dari-Mu daripada yang haram, dan kayakanlah aku dengan karunia-Mu dari bergantung kepada selain-Mu.',w:'Saat berikhtiar mencari rezeki, bekerja, berdagang, atau ketika cemas soal kebutuhan hidup.'},
+{i:'r2',c:'Rezeki & Keberkahan',t:'Doa Meminta Keberkahan Rezeki',ar:'اللَّهُمَّ بَارِكْ لِي فِيمَا رَزَقْتَنِي',la:'Allāhumma bārik lī fīmā razaqtanī.',tr:'Ya Allah, berkahilah aku dalam rezeki yang telah Engkau berikan kepadaku.',w:'Saat menerima gaji, hasil usaha, makanan, hadiah, atau nikmat rezeki apa pun.'},
+{i:'r3',c:'Rezeki & Keberkahan',t:'Doa Kebaikan Dunia dan Akhirat',ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',la:'Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā ‘adzāban-nār.',tr:'Ya Rabb kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari azab neraka.',w:'Saat memohon rezeki yang bukan hanya cukup, tetapi membawa kebaikan dunia dan akhirat.'},
+{i:'k1',c:'Keluarga & Rumah Tangga',t:'Doa Keluarga Sakinah',ar:'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا',la:'Rabbanā hab lanā min azwājinā wa dzurriyyātinā qurrata a‘yun, waj‘alnā lil-muttaqīna imāmā.',tr:'Ya Rabb kami, anugerahkanlah kepada kami pasangan dan keturunan sebagai penyejuk hati, dan jadikanlah kami pemimpin bagi orang-orang bertakwa.',w:'Mendoakan pasangan, anak, keluarga, atau ingin membangun rumah tangga yang tenang.'},
+{i:'k2',c:'Keluarga & Rumah Tangga',t:'Doa Masuk Rumah',ar:'بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا',la:'Bismillāhi walajnā, wa bismillāhi kharajnā, wa ‘alallāhi rabbinā tawakkalnā.',tr:'Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah Rabb kami, kami bertawakkal.',w:'Saat masuk rumah, agar rumah penuh keberkahan dan perlindungan Allah.'},
+{i:'k3',c:'Keluarga & Rumah Tangga',t:'Doa Perlindungan untuk Keluarga',ar:'أُعِيذُكُمْ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ',la:'U‘īdzukum bikalimātillāhit-tāmmati min kulli syaiṭānin wa hāmmah, wa min kulli ‘ainin lāmmah.',tr:'Aku memohon perlindungan untuk kalian dengan kalimat-kalimat Allah yang sempurna dari setiap setan, binatang berbahaya, dan pandangan mata yang jahat.',w:'Mendoakan anak, keluarga, atau orang tersayang agar dijaga Allah.'},
+{i:'s1',c:'Kesehatan & Kesembuhan',t:'Doa Memohon Kesembuhan',ar:'اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا',la:'Allāhumma rabban-nās, adzhibil-ba’s, isyfi antasy-syāfī, lā syifā’a illā syifā’uk, syifā’an lā yughādiru saqamā.',tr:'Ya Allah Rabb manusia, hilangkanlah penyakit ini. Sembuhkanlah, Engkaulah Maha Penyembuh. Tidak ada kesembuhan kecuali kesembuhan dari-Mu, kesembuhan yang tidak meninggalkan penyakit.',w:'Saat sakit, merawat keluarga yang sakit, atau memohon kesembuhan lahir batin.'},
+{i:'s2',c:'Kesehatan & Kesembuhan',t:'Doa Saat Merasa Sakit di Tubuh',ar:'بِسْمِ اللَّهِ، أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ',la:'Bismillāh. A‘ūdzu billāhi wa qudratihi min syarri mā ajidu wa uḥādzir.',tr:'Dengan nama Allah. Aku berlindung kepada Allah dan kekuasaan-Nya dari keburukan yang aku rasakan dan aku khawatirkan.',w:'Saat merasakan nyeri atau sakit pada bagian tubuh tertentu.'},
+{i:'s3',c:'Kesehatan & Kesembuhan',t:'Doa Memohon Kesehatan dan Keselamatan',ar:'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ',la:'Allāhumma innī as’alukal-‘āfiyata fid-dunyā wal-ākhirah.',tr:'Ya Allah, aku memohon kepada-Mu keselamatan dan kesehatan di dunia dan akhirat.',w:'Pagi, petang, setelah shalat, atau saat ingin menjaga nikmat sehat.'},
+{i:'u1',c:'Ilmu & Kemudahan Urusan',t:'Doa Meminta Tambahan Ilmu',ar:'رَبِّ زِدْنِي عِلْمًا',la:'Rabbi zidnī ‘ilmā.',tr:'Ya Rabbku, tambahkanlah ilmu kepadaku.',w:'Saat belajar, membaca, mengikuti kelas, atau memulai proses menuntut ilmu.'},
+{i:'u2',c:'Ilmu & Kemudahan Urusan',t:'Doa Nabi Musa untuk Kemudahan Bicara dan Urusan',ar:'رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝ يَفْقَهُوا قَوْلِي',la:'Rabbisyraḥ lī ṣadrī, wa yassir lī amrī, waḥlul ‘uqdatam mil lisānī, yafqahū qaulī.',tr:'Ya Rabbku, lapangkanlah dadaku, mudahkanlah urusanku, lepaskanlah kekakuan dari lisanku, agar mereka memahami perkataanku.',w:'Saat presentasi, berbicara di depan orang, wawancara, mengajar, atau urusan penting.'},
+{i:'u3',c:'Ilmu & Kemudahan Urusan',t:'Doa Meminta Kemudahan',ar:'اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا',la:'Allāhumma lā sahla illā mā ja‘altahu sahlā, wa anta taj‘alul-ḥazna idzā syi’ta sahlā.',tr:'Ya Allah, tidak ada kemudahan kecuali yang Engkau jadikan mudah. Dan Engkau dapat menjadikan kesulitan mudah jika Engkau kehendaki.',w:'Saat menghadapi tugas berat, deadline, ujian, pekerjaan, atau keputusan besar.'},
+{i:'b1',c:'Ibadah & Mendekat ke Allah',t:'Doa Keteguhan Hati',ar:'يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',la:'Yā muqallibal-qulūb, tsabbit qalbī ‘alā dīnik.',tr:'Wahai Dzat yang membolak-balikkan hati, tetapkanlah hatiku di atas agama-Mu.',w:'Saat ingin istiqamah, menjaga iman, atau merasa hati sedang naik turun.'},
+{i:'b2',c:'Ibadah & Mendekat ke Allah',t:'Doa Agar Dibantu Berdzikir dan Bersyukur',ar:'اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',la:'Allāhumma a‘innī ‘alā dzikrika wa syukrika wa ḥusni ‘ibādatik.',tr:'Ya Allah, bantulah aku untuk mengingat-Mu, bersyukur kepada-Mu, dan beribadah dengan baik kepada-Mu.',w:'Setelah shalat, saat ingin memperbaiki ibadah, atau ketika merasa lalai.'},
+{i:'b3',c:'Ibadah & Mendekat ke Allah',t:'Doa Memohon Ampunan',ar:'رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ',la:'Rabbanā ẓalamnā anfusanā wa illam taghfir lanā wa tarḥamnā lanakūnanna minal-khāsirīn.',tr:'Ya Rabb kami, kami telah menzalimi diri kami sendiri. Jika Engkau tidak mengampuni kami dan merahmati kami, niscaya kami termasuk orang-orang yang rugi.',w:'Saat bertaubat, merasa jauh dari Allah, atau ingin membersihkan hati.'},
+{i:'h1',c:'Saat Sedih, Gagal & Hampir Menyerah',t:'Doa Saat Sedih dan Cemas',ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',la:'Allāhumma innī a‘ūdzu bika minal-hammi wal-ḥazan, wal-‘ajzi wal-kasal, wal-bukhli wal-jubn, wa ḍala‘id-daini wa ghalabatir-rijāl.',tr:'Ya Allah, aku berlindung kepada-Mu dari gelisah dan sedih, dari lemah dan malas, dari kikir dan pengecut, dari lilitan utang dan tekanan manusia.',w:'Saat hati terasa berat, cemas, sedih, atau sedang terbebani banyak hal.'},
+{i:'h2',c:'Saat Sedih, Gagal & Hampir Menyerah',t:'Doa Nabi Yunus',ar:'لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',la:'Lā ilāha illā anta subḥānaka innī kuntu minaẓ-ẓālimīn.',tr:'Tidak ada Tuhan selain Engkau. Maha Suci Engkau. Sesungguhnya aku termasuk orang-orang yang zalim.',w:'Saat merasa terhimpit, menyesal, gagal, atau ingin kembali kepada Allah.'},
+{i:'h3',c:'Saat Sedih, Gagal & Hampir Menyerah',t:'Doa Memohon Pertolongan Allah',ar:'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',la:'Ḥasbunallāhu wa ni‘mal-wakīl.',tr:'Cukuplah Allah menjadi penolong kami, dan Allah adalah sebaik-baik pelindung.',w:'Saat hampir menyerah, menghadapi ujian berat, atau ingin menyerahkan hasil kepada Allah.'}
+];
+const AF_KAT = [
+{t:'Rezeki & Keberkahan',s:'Baca setiap pagi sebelum bekerja',a:['Rezekiku halal dan berkah, karena Allah Maha Pemberi rezeki.','Aku bekerja keras dengan niat ibadah, dan Allah yang menentukan hasilnya.','Allah memberi rezeki dari arah yang tidak kusangka-sangka; tugasku menjemputnya dengan cara yang baik.','Aku bersyukur atas rezeki yang ada, dan aku yakin Allah akan menambahnya.','Tidak ada yang bisa menahan rezeki yang Allah peruntukkan untukku.']},
+{t:'Keluarga & Rumah Tangga',s:'Baca saat mendoakan keluargamu',a:['Keluargaku adalah amanah Allah — aku jaga dengan penuh cinta dan tanggung jawab.','Rumahku adalah surga kecil — penuh dzikir, shalat, dan kasih sayang.','Jodohku yang terbaik akan datang di waktu yang Allah tentukan — aku sabar menanti sambil memperbaiki diri.',"Anak-anakku adalah generasi qur'ani yang shalih dan bermanfaat bagi umat.",'Aku mencintai keluargaku karena Allah, dan Allah akan menjaga cinta itu.']},
+{t:'Kesehatan & Kekuatan',s:'Baca ketika tubuh lelah atau hati terasa lemah',a:['Tubuhku adalah amanah — aku jaga dengan istirahat, makanan baik, dan olahraga.','Aku kuat karena Allah yang menguatkan. Allah tidak membebaniku di luar batas kemampuanku.','Setiap rasa sakit bisa menjadi penghapus dosa — aku terima dengan sabar sambil terus berikhtiar berobat.','Kesehatanku adalah nikmat besar — aku gunakan untuk beribadah dan memberi manfaat.','Aku memohon kesembuhan kepada Allah Asy-Syafi, Sang Maha Penyembuh.']},
+{t:'Karir & Ilmu',s:'Baca sebelum belajar, bekerja, atau menghadapi tantangan',a:['Ilmuku adalah cahaya yang menerangi jalan hidupku dan orang-orang di sekitarku.','Karirku berkah karena aku bekerja dengan jujur dan penuh niat ibadah.','Setiap skill yang aku pelajari adalah investasi akhirat jika aku gunakan untuk kebaikan.','Aku tidak bersaing dengan orang lain — aku bersaing dengan diriku sendiri kemarin.','Kesuksesanku ada dalam ketetapan Allah — dan ketetapan-Nya selalu cukup untukku.']},
+{t:'Ketenangan Hati',s:'Baca ketika hati gelisah, sedih, atau hampir menyerah',a:['Hatiku tenang karena aku ingat Allah — dan mengingat Allah adalah ketenangan sesungguhnya.','Aku tidak perlu mengerti semua rencana Allah — cukup percaya bahwa semuanya terbaik untukku.','Ujianku bukan tanda Allah tidak sayang — tapi tanda Allah sedang mendidikku naik kelas.','Aku melepaskan apa yang bukan milikku dengan tulus, dan menerima takdir dengan lapang.','Bersama kesulitan selalu ada kemudahan — itu janji Allah, dan Allah tidak pernah ingkar janji.']},
+{t:'Spesial Pejuang Ikhtiar',s:'Untuk kamu yang sedang berjuang',a:['Aku hamba Allah yang kuat dan penuh cahaya — diciptakan untuk tujuan yang mulia.','Perjalananku mungkin berbeda dari orang lain — dan itu justru yang membuatnya istimewa.','Doa-doaku didengar Allah. Ikhtiarku dicatat malaikat. Hasilnya kuserahkan kepada Yang Maha Tahu.','Aku tidak perlu sempurna di mata manusia — cukup berusaha mulia di hadapan Allah.','Bismillah — hari ini aku bangkit lagi, berikhtiar lagi, karena Allah tidak pernah meninggalkanku.']}
+];
+const KAT = [
+{k:'haji',e:'🕋',t:'Haji & Umroh',d:"Tempelkan foto Ka'bah atau Madinah, tulis doa dan tahun targetmu."},
+{k:'rumah',e:'🏡',t:'Rumah Impian',d:'Rumah yang berkah adalah rumah yang di dalamnya ada Al-Quran, shalat, dan kasih sayang.'},
+{k:'karir',e:'💼',t:'Karir & Rezeki Berkah',d:'Rezeki halal lebih berkah dari rezeki banyak tapi haram. Impikan karir yang membawa manfaat.'},
+{k:'keluarga',e:'💞',t:'Keluarga Sakinah',d:'Sakinah, mawaddah, warahmah — tempat kembali yang tenang, penuh cinta dan doa.'},
+{k:'diri',e:'🌸',t:'Versi Terbaik Diriku',d:'Pribadi yang berilmu, sehat, baik lahir batin, dan bermanfaat.'},
+{k:'akhirat',e:'🤲',t:'Bekal Akhirat',d:'Impian terbesar: husnul khatimah. Kumpulkan amal, ilmu, dan doa sebagai bekal pulang.'},
+{k:'lain',e:'✨',t:'Hajat Lainnya',d:'Hafalan, ilmu, usaha, kesehatan, atau hajat baik apa pun.'}
+];
+const AREAS = ['Ibadah','Kesehatan','Keluarga','Karir','Ilmu','Mimpi'];
+const AREAS_BULAN = ['Ibadah & Spiritualitas','Kesehatan & Tubuh','Keluarga & Hubungan','Karir & Keuangan','Ilmu & Pengembangan Diri','Mimpi & Tujuan Hidup'];
+const LIBUR_LIST = [
+['2027-01-01','Tahun Baru 2027 Masehi','L'],
+['2027-01-05','Isra Mikraj Nabi Muhammad ﷺ 1448 H','L'],
+['2027-02-05','Cuti bersama Tahun Baru Imlek','C'],
+['2027-02-06','Tahun Baru Imlek 2578 Kongzili','L'],
+['2027-03-08','Hari Suci Nyepi (Tahun Baru Saka 1949)','L'],
+['2027-03-09','Cuti bersama Idulfitri 1448 H','C'],
+['2027-03-10','Idulfitri 1448 H','L'],
+['2027-03-11','Idulfitri 1448 H','L'],
+['2027-03-12','Cuti bersama Idulfitri 1448 H','C'],
+['2027-03-15','Cuti bersama Idulfitri 1448 H','C'],
+['2027-03-25','Cuti bersama Wafat Yesus Kristus','C'],
+['2027-03-26','Wafat Yesus Kristus','L'],
+['2027-03-28','Kebangkitan Yesus Kristus (Paskah)','L'],
+['2027-05-01','Hari Buruh Internasional','L'],
+['2027-05-06','Kenaikan Yesus Kristus','L'],
+['2027-05-17','Iduladha 1448 H','L'],
+['2027-05-18','Cuti bersama Iduladha 1448 H','C'],
+['2027-05-19','Cuti bersama Hari Raya Waisak','C'],
+['2027-05-20','Hari Raya Waisak 2571 BE','L'],
+['2027-06-01','Hari Lahir Pancasila','L'],
+['2027-06-06','1 Muharram, Tahun Baru Islam 1449 H','L'],
+['2027-08-15','Maulid Nabi Muhammad ﷺ','L'],
+['2027-08-17','Proklamasi Kemerdekaan RI','L'],
+['2027-12-24','Cuti bersama Kelahiran Yesus Kristus','C'],
+['2027-12-25','Kelahiran Yesus Kristus','L'],
+['2027-12-26','Isra Mikraj Nabi Muhammad ﷺ 1449 H','L']
+];
+const RAM_PREP = [
+['Ibadah','Mengganti (qadha) utang puasa Ramadhan lalu'],
+['Ibadah','Latihan puasa sunnah di bulan Sya’ban'],
+['Ibadah','Membiasakan tilawah harian sebelum Ramadhan'],
+['Ibadah','Menulis niat & target ibadah Ramadhan'],
+['Kesehatan','Mengatur pola tidur agar kuat sahur & tarawih'],
+['Kesehatan','Konsultasi ke dokter bila punya kondisi kesehatan khusus'],
+['Rumah & Dapur','Menyusun ide menu sahur & berbuka'],
+['Rumah & Dapur','Menyetok bahan makanan kering & bumbu'],
+['Rumah & Dapur','Membersihkan & merapikan rumah'],
+['Keuangan','Membuat anggaran Ramadhan & Lebaran'],
+['Keuangan','Menyisihkan dana zakat fitrah & sedekah'],
+['Keuangan','Merencanakan THR, mudik, dan angpao'],
+['Ilmu','Memilih kajian atau kelas selama Ramadhan'],
+['Ilmu','Menyiapkan mushaf & buku doa'],
+['Hati','Meminta maaf & menyambung silaturahmi']
+];
+const LEB_PREP = ['Zakat fitrah sudah dibayarkan','Daftar silaturahmi & ucapan maaf','Uang baru untuk angpao disiapkan','Baju & perlengkapan shalat Id','Kue & hidangan Lebaran','Rencana mudik & tiket','Rumah dibersihkan','Niat puasa 6 hari di bulan Syawal'];
+const RAM_DOA = [
+{i:'rd1',c:'Ramadhan',t:'Doa Berbuka Puasa',ar:'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ',la:'Dzahabaẓ-ẓama’u wabtallatil-‘urūqu wa tsabatal-ajru in syā’ Allāh.',tr:'Telah hilang rasa haus, urat-urat telah basah, dan pahala telah ditetapkan, insya Allah.',w:'Setelah berbuka puasa.'},
+{i:'rd2',c:'Ramadhan',t:'Doa Malam Lailatul Qadar',ar:'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',la:'Allāhumma innaka ‘afuwwun tuḥibbul-‘afwa fa‘fu ‘annī.',tr:'Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai pemaafan, maka maafkanlah aku.',w:'Perbanyak di malam-malam terakhir Ramadhan.'},
+{i:'rd3',c:'Ramadhan',t:'Niat Puasa Ramadhan',ar:'نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى',la:"Nawaitu ṣauma ghadin ‘an adā’i farḍi syahri Ramaḍāna hādzihis-sanati lillāhi ta‘ālā.",tr:'Aku berniat puasa esok hari untuk menunaikan kewajiban bulan Ramadhan tahun ini karena Allah Ta‘ala.',w:'Malam hari atau saat sahur.'}
+];
+const MOD_INFO = [
+['Welcome & Orientasi','Kenali cara terbaik menggunakan jurnal ini',3],
+['Kenali Dirimu Dulu','Peta dirimu untuk ikhtiar yang terarah',3],
+['Bangun Niat yang Benar','Karena setiap amal dimulai dari niat yang lurus',3],
+['Sistem Ikhtiar Harian','Rutinitas kecil yang menggerakkan mimpi besar',3],
+['Journaling sebagai Senjata','30 prompt untuk mengenal dan menguatkan dirimu',3],
+['Tawakkal & Evaluasi','Cara menyerahkan hasil dengan hati yang lapang',3]
+];
+AYT.push({ar:'فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ',la:'Fa idzā ‘azamta fa tawakkal ‘alallāh.',tr:'Kemudian apabila engkau telah membulatkan tekad, maka bertawakallah kepada Allah.',ref:'QS. Ali ‘Imran: 159'});
+DOAL.splice(DOAL.findIndex(d=>d.i==='i3')+1,0,{i:'i4',c:'Doa Ikhtiar',t:'Doa Keluar Rumah untuk Berikhtiar',ar:'بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',la:'Bismillāhi tawakkaltu ‘alallāh, lā ḥaula wa lā quwwata illā billāh.',tr:'Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah.',w:'Saat keluar rumah untuk bekerja, belajar, atau berikhtiar.'});
+const DOAX=DOAL.concat(RAM_DOA);
+const DOA_CATS=[...new Set(DOAX.map(d=>d.c))];
+const LIBUR_MAP=Object.fromEntries(LIBUR_LIST.map(x=>[x[0],x]));
+const HABIT_DEF=['Olahraga 15 menit','Membaca buku 10 halaman'];
+
+/* ---------- Isi lengkap: alat bantu ---------- */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function getP(p){return p.split('.').reduce((o,k)=>o==null?undefined:o[k],S)}
+function setP(p,v){const ks=p.split('.');if(ks[0]==='days')day(ks[1]);let o=S;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=='object')o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=v;save()}
+function delP(p){const ks=p.split('.');let o=S;for(let i=0;i<ks.length-1;i++){o=o?.[ks[i]];if(o==null)return}delete o[ks[ks.length-1]];save()}
+const listOf=(o,by='o')=>Object.entries(o||{}).filter(([,v])=>v&&typeof v==='object').map(([id,v])=>({id,...v})).sort((a,b)=>a[by]>b[by]?1:a[by]<b[by]?-1:0);
+const nxo=o=>Object.values(o||{}).reduce((m,x)=>Math.max(m,(x&&x.o)||0),0)+1;
+const ta=(p,ph='',r=2)=>`<textarea rows="${r}" data-k="${p}" placeholder="${esc(ph)}">${esc(getP(p)||'')}</textarea>`;
+const inp=(p,ph='',ty='text',ex='')=>`<input type="${ty}" data-k="${p}" placeholder="${esc(ph)}" value="${esc(getP(p)||'')}" ${ex}>`;
+const cb=(p,l='')=>`<label class="chk"><input type="checkbox" data-k="${p}" ${getP(p)?'checked':''}><span>${l}</span></label>`;
+const field=(l,p,ph='',r=2)=>`<label class="fl">${l}</label>${ta(p,ph,r)}`;
+const header=(t,s='')=>`<div class="ph"><h2>${t}</h2>${s?`<p>${s}</p>`:''}</div>`;
+function sec(id,ico,title,sub,body,open=true){const st=S.x.sec[id],o=st===undefined?open:st;return `<details class="card xsec" data-sec="${id}" data-def="${open?1:0}" ${o?'open':''}><summary><b>${title}</b>${sub?`<span class="mute">${sub}</span>`:''}</summary><div class="col xb">${body}</div></details>`}
+const ayatCard=(a,l='')=>`<div class="ayat xa">${l?`<span class="sub">${l}</span>`:''}<p class="ar">${a.ar}</p>${a.la?`<p class="mute"><i>${esc(a.la)}</i></p>`:''}<p>“${esc(a.tr)}”</p><span class="src">${esc(a.ref)}</span></div>`;
+function doaCard(d,cat=false){const f=!!S.x.fav[d.i];return `<div class="doa" data-txt="${esc((d.t+' '+d.c+' '+d.tr+' '+(d.w||'')+' '+d.la).toLowerCase())}"><div class="ch"><div>${cat?`<span class="src">${esc(d.c)}</span>`:''}<h3>${esc(d.t)}</h3></div><button class="fav" data-act="fav" data-id="${d.i}" aria-pressed="${f}" aria-label="Simpan ke favorit">★</button></div><p class="ar">${d.ar}</p><p><i>${esc(d.la)}</i></p><p>“${esc(d.tr)}”</p>${d.w?`<p class="mute"><b>Dibaca:</b> ${esc(d.w)}</p>`:''}</div>`}
+let fHP=null;try{fHP=new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'})}catch(x){}
+const hs=k=>{const o=+((S.x&&S.x.hOff)||0);return o?add(k,o):k};
+function hijS(k){try{return fHP?fHP.format(pd(hs(k))):''}catch(x){return ''}}
+function hijP(k){if(!fHP)return null;try{const p=fHP.formatToParts(pd(hs(k))),g=t=>(p.find(x=>x.type===t)||{}).value||'';return{d:+g('day'),m:g('month'),y:g('year').replace(/\D/g,'')}}catch(x){return null}}
+function hijRange(m){const[Y,M]=m.split('-').map(Number),a=hijP(m+'-01'),b=hijP(ymd(new Date(Y,M,0)));if(!a||!b)return '';if(a.m===b.m)return `${a.m} ${a.y} H`;return a.y===b.y?`${a.m} – ${b.m} ${b.y} H`:`${a.m} ${a.y} – ${b.m} ${b.y} H`}
+const lcls=k=>{const L=LIBUR_MAP[k];return L?(L[2]==='C'?' cuti':' lib'):pd(k).getDay()===0?' sun':''};
+const hd=k=>{const h=hijP(k);return h?`<small class="hd">${h.d}</small>`:''};
+const isOff=k=>{const w=pd(k).getDay();return w===0||w===6||!!LIBUR_MAP[k]};
+function longW(y){const out=[];let run=[],k=`${y}-01-01`;while(k<=`${y}-12-31`){if(isOff(k))run.push(k);else{if(run.length>=3)out.push(run);run=[]}k=add(k,1)}if(run.length>=3)out.push(run);return out}
+const liburHTML=l=>l.map(x=>`<div class="af"><span class="badge${x[2]==='C'?' c':''}">${x[2]==='C'?'Cuti':'Libur'}</span><div><b>${esc(fmt(x[0],{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</b><div class="mute">${esc(x[1])}</div></div></div>`).join('');
+const legend=()=>`<div class="legend"><span><i class="lib"></i>Libur nasional</span><span><i class="cuti"></i>Cuti bersama</span><span><i class="td"></i>Hari ini</span><span><i class="ag"></i>Ada agenda</span></div>`;
+const khRange=(n,k)=>{const first=((n-1)*k)%30+1,last=first+k-1;return{first,last,ps:first===1?1:20*first-18,pe:last>=30?604:20*last+1}};
+const rp=n=>'Rp'+new Intl.NumberFormat('id-ID').format(Math.round(n||0));
+const num=v=>+(String(v??'').replace(/[^\d]/g,''))||0;
+let toastT;
+function toast(m,ms=2400){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms)}
+const rr=()=>show(true);
+function initX(){const x=S.x=S.x&&typeof S.x==='object'?S.x:{};
+ for(const k of ['sec','fav','modul','amw','amb','ram'])if(!x[k]||typeof x[k]!=='object')x[k]={};
+ if(!Array.isArray(x.suratDiri))x.suratDiri=[];
+ if(!x.afku){x.afku={};AFKU_DEF.forEach((t,i)=>x.afku['f'+(i+1)]={t,o:i+1})}
+ if(!x.amalan){x.amalan={};['Istighfar 100x','Shalawat 100x'].forEach((t,i)=>x.amalan['a'+(i+1)]={t,o:i+1})}
+ if(!x.jadwal){x.jadwal={};JADWAL_DEF.forEach((j,i)=>x.jadwal['j'+(i+1)]={jam:j[0],akt:j[1],o:i+1})}
+ if(!x.habits){x.habits={};HABIT_DEF.forEach((t,i)=>x.habits['h'+(i+1)]={t,o:i+1})}
+ for(const k of ['sed','kajian','silat','prep','kh','hari','menu','mlm','leb','zakat','tg','ev'])if(!x.ram[k]||typeof x.ram[k]!=='object')x.ram[k]={}}
+initX();
+
+/* ---------- Hari ini: tambahan ---------- */
+const IN_APP=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Twitter for/i.test(navigator.userAgent||'');
+let STOK=true;try{localStorage.setItem('__ijl','1');localStorage.removeItem('__ijl')}catch(x){STOK=false}
+function banners(){let h='';
+ if(!STOK)h+=`<div class="ban err"><b>Browser ini tidak bisa menyimpan planner.</b> Kemungkinan sedang mode Private atau Incognito. Buka link ini di Chrome atau Safari biasa supaya tulisanmu tersimpan.</div>`;
+ if(IN_APP)h+=`<div class="ban warn"><b>Kamu membuka dari dalam aplikasi (Instagram, Facebook, TikTok).</b> Di sini tulisanmu bisa hilang. Salin link, lalu buka di Chrome (Android) atau Safari (iPhone).<button class="btn ghost" data-act="copylink">Salin link</button></div>`;
+ const n=Object.keys(S.days).filter(k=>score(S.days[k])>0).length,l=S.x.lastBackup||0,ds=l?Math.floor((Date.now()-l)/864e5):null;
+ if(!S.sample&&n>=3&&(ds===null||ds>=7))h+=`<div class="ban info"><b>${ds===null?'Kamu belum pernah membuat cadangan.':`Sudah ${ds} hari sejak cadangan terakhir.`}</b> Planner hanya tersimpan di perangkat ini. Simpan cadangan supaya aman kalau ganti HP atau data browser terhapus.<button class="btn ghost" data-act="bkfile">Simpan cadangan sekarang</button></div>`;
+ return h}
+function renderXam(){const e=day(cur),o=e.xam||{};$('#xam').innerHTML=listOf(S.x.amalan).filter(a=>(a.t||'').trim()).map(a=>`<button class="pill" data-act="xam" data-id="${a.id}" aria-pressed="${!!o[a.id]}">${esc(a.t)}</button>`).join('')||'<span class="mute">Belum ada. Tambahkan di menu Riwayat.</span>'}
+function renderTodayX(){const e=day(cur),i=Math.abs(dnum(cur)),b='days.'+cur,a=AYT[i%AYT.length];
+ $('#aya').innerHTML=a.ar;$('#ayl').textContent=a.la;$('#ay').textContent='“'+a.tr+'”';$('#ayr').textContent=a.ref;
+ const af=listOf(S.x.afku).filter(x=>(x.t||'').trim());$('#af').textContent=e.af||(af.length?af[i%af.length].t:AFKU_DEF[0]);
+ $('#afmx').innerHTML=ta(b+'.afm',AFM[i%AFM.length],2);
+ $('#hikx').innerHTML=ta(b+'.hik','Simpan satu hikmah yang menguatkanmu hari ini...',2);
+ renderXam();$('#xban').innerHTML=banners();
+ $('#jdx').hidden=e.jad.length>0||!listOf(S.x.jadwal).some(j=>(j.akt||'').trim());
+ {const n=dnum(cur)-dnum(S.ram.start)+1,r=$('#ramb');if(n<1&&n>-30){r.hidden=false;r.textContent=`${1-n} hari lagi menuju Ramadan · cek persiapan H-30 ›`}}}
+$('#asma').innerHTML=ASMA.map(a=>`<div><span class="ar">${a[0]}</span><b>${esc(a[1])}</b><small>${esc(a[2])}</small></div>`).join('');
+$('#dpagi').innerHTML=DOAL.filter(x=>x.c==='Doa Pagi').map(x=>doaCard(x)).join('');
+$('#dmalam').innerHTML=DOAL.filter(x=>x.c==='Doa Malam').map(x=>doaCard(x)).join('');
+$('#dikh').innerHTML=DOAL.filter(x=>x.c==='Doa Ikhtiar').map(x=>doaCard(x)).join('');
+
+/* ---------- Tracker: tambahan ---------- */
+function renderTr(){renderTr0();const ks=[];for(let i=29;i>=0;i--)ks.push(add(today,-i));
+ $('#grid').insertAdjacentHTML('beforeend',listOf(S.x.amalan).filter(a=>(a.t||'').trim()).map(a=>'<tr><td class="n">'+esc(a.t)+'</td>'+ks.map(k=>{const v=S.days[k]?.xam?.[a.id]?100:0;return `<td class="c" title="${fmt(k,{day:'numeric',month:'short'})}" style="background:color-mix(in srgb,var(--heat) ${v}%,var(--soft))"></td>`}).join('')+'</tr>').join(''));
+ const ws=monday(today),mk=today.slice(0,7);
+ $('#trx').innerHTML=`<div class="cols"><div class="card"><div class="ch"><h3>Amalan mingguan</h3><span class="mute">${fmt(ws,{day:'numeric',month:'short'})} – ${fmt(add(ws,6),{day:'numeric',month:'short'})}</span></div><div class="col xb">${AMW.map((a,i)=>cb(`x.amw.w${ws}.${i}`,esc(a))).join('')}</div></div>
+ <div class="card"><div class="ch"><h3>Amalan bulanan</h3><span class="mute">${fmt(today,{month:'long',year:'numeric'})}</span></div><div class="col xb">${AMB.map((a,i)=>cb(`x.amb.m${mk}.${i}`,esc(a))).join('')}</div></div></div>
+ <div class="card y">${ayatCard({ar:'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ',tr:'Katakanlah, ‘Wahai hamba-hamba-Ku yang melampaui batas terhadap diri mereka sendiri! Janganlah kamu berputus asa dari rahmat Allah. Sesungguhnya Allah mengampuni dosa-dosa semuanya. Sungguh, Dialah Yang Maha Pengampun, Maha Penyayang.’',ref:'QS. Az-Zumar: 53'},'Pengingat')}<p>Jika hari ini ada amalan yang terlewat, jangan berhenti. Kembali lagi dengan bismillah, pintu rahmat Allah selalu luas.</p></div>`}
+
+/* ---------- Rencana: tambahan ---------- */
+let ky=new Date().getFullYear()<2028?2027:new Date().getFullYear();
+function renderKal(){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab==='kl'));const y=ky,L=LIBUR_LIST.filter(x=>x[0].startsWith(y+'-')),lw=L.length?longW(y):[];
+ $('#rl').textContent='Kalender '+y;
+ const mini=m=>{const[Y,M]=m.split('-').map(Number),f=new Date(Y,M-1,1),nd=new Date(Y,M,0).getDate(),off=(f.getDay()+6)%7;return `<button class="ym" data-act="klm" data-m="${m}"><b>${f.toLocaleDateString('id-ID',{month:'long'})}</b><span class="mute">${esc(hijRange(m))}</span><span class="mc">${['S','S','R','K','J','S','M'].map(h=>`<i class="dh">${h}</i>`).join('')}${'<i></i>'.repeat(off)}${Array.from({length:nd},(_,i)=>{const k=m+'-'+pad(i+1);return `<i class="${lcls(k).trim()}${k===today?' td':''}${S.agenda[k]?' ag':''}">${i+1}</i>`}).join('')}</span></button>`};
+ const nL=L.filter(x=>x[2]==='L').length,nC=L.length-nL;
+ $('#rbody').innerHTML=`<p class="mute">${L.length?`${nL} libur nasional dan ${nC} cuti bersama sesuai SKB 3 Menteri. `:''}Ketuk bulan untuk membuka rencana bulanannya.</p>${legend()}<div class="ycal">${Array.from({length:12},(_,i)=>mini(y+'-'+pad(i+1))).join('')}</div>
+ ${L.length?sec('pl-libur','','Tanggal merah '+y,`${nL} libur nasional, ${nC} cuti bersama`,liburHTML(L)+'<p class="mute">Tanggal Idulfitri dan Iduladha bisa berubah mengikuti keputusan Menteri Agama. Cuti bersama untuk karyawan swasta mengikuti kebijakan kantor masing-masing.</p>',false)+sec('pl-lw','','Long weekend '+y,`${lw.length} periode libur 3 hari atau lebih`,lw.map(r=>`<div class="af"><span class="badge c">${r.length} hari</span><div><b>${esc(fmt(r[0],{day:'numeric',month:'short'}))} – ${esc(fmt(r[r.length-1],{day:'numeric',month:'long',year:'numeric'}))}</b><div class="mute">${esc([...new Set(r.map(d=>LIBUR_MAP[d]?.[1]).filter(Boolean))].join(' · '))}</div></div></div>`).join(''),false):'<p class="mute">Daftar tanggal merah dan cuti bersama saat ini tersedia untuk tahun 2027.</p>'}
+ <p class="mute">Tanggal Hijriah memakai kalender Ummul Qura dan bisa selisih 1 hari dengan penetapan Kemenag. Sesuaikan di menu Riwayat, bagian Pengaturan tambahan.</p>`}
+function renderRen(){if(rt==='kl')return renderKal();renderRen0();const B=$('#rbody');
+ if(rt==='th'){const y=yr(),p=`year.${ry}`;
+  $('#yw').closest('.card').insertAdjacentHTML('beforeend',field('Niat besarku tahun ini',p+'.niat','Bismillah, tahun ini aku berniat...',3));
+  AR.forEach(([k])=>{const t=B.querySelector(`[data-yat="${k}"]`);if(t)t.insertAdjacentHTML('afterend',`<label class="fl">Langkah pertama</label>${inp(`${p}.a.${k}.l`,'Satu langkah kecil untuk memulai')}<label class="fl">Doa khusus</label>${inp(`${p}.a.${k}.doa`,'Ya Allah, mudahkan...')}`)});
+  const Q=['Januari – Maret','April – Juni','Juli – September','Oktober – Desember'];
+  B.insertAdjacentHTML('beforeend',`<div class="card"><h3>Target per kuartal</h3><p class="mute">Pecah target tahunan jadi 3 target kecil per 3 bulan. Centang kalau sudah tercapai.</p><div class="areas">${Q.map((q,i)=>`<div class="col xb"><b>Kuartal ${i+1} <span class="mute">· ${q}</span></b>${[0,1,2].map(j=>`<div class="row">${`<input type="checkbox" data-k="${p}.q.${i}.${j}.d" ${getP(`${p}.q.${i}.${j}.d`)?'checked':''} aria-label="Tercapai">`}${inp(`${p}.q.${i}.${j}.t`,`Target ${j+1}`)}</div>`).join('')}</div>`).join('')}</div></div><div class="card y">${ayatCard(AYT[8])}${field('Doaku untuk tahun ini',p+'.doa','Ya Allah, jadikan tahun ini...',3)}<p class="mute">Kita yang berikhtiar, Allah yang menentukan hasil terbaik.</p></div>`)}
+ else if(rt==='bl'){const p=`month.${rm}`,L=LIBUR_LIST.filter(x=>x[0].startsWith(rm));
+  const cal=B.querySelector('.cal');if(cal)cal.insertAdjacentHTML('beforebegin',`<p class="mute">${esc(hijRange(rm))} · angka kecil = tanggal Hijriah. Angka merah = libur nasional, oranye = cuti bersama.</p>`);
+  if(L.length&&cal)cal.closest('.card').insertAdjacentHTML('beforeend',liburHTML(L));
+  const pr=B.querySelector('[data-mtt="0"]');if(pr)pr.closest('.card').insertAdjacentHTML('afterend',`<div class="card g"><h3>Rencana ibadah bulan ini</h3>${field('Target ibadah bulan ini',p+'.ib','Contoh: khatam 1 kali, puasa Ayyamul Bidh, sedekah Jumat')}${field('Hajat dan doa bulan ini',p+'.hj','Ya Allah, bulan ini aku memohon...')}</div>`);
+  const r1=B.querySelector('#mr1');if(r1)r1.insertAdjacentHTML('afterend',`${field('Pelajaran terbesar bulan ini',p+'.pl')}${field('Doa spesifikku untuk bulan depan',p+'.dn','Ya Allah, ...')}<details><summary>Evaluasi 6 area hidup</summary><div class="col xb">${AREAS_BULAN.map((a,j)=>field(esc(a),`${p}.ar.${j}`)).join('')}</div></details>`)}
+ else{const p=`week.${rw}`,ks=Array.from({length:7},(_,i)=>add(rw,i)),hb=listOf(S.x.habits);
+  B.querySelectorAll('[data-wd]').forEach((t,i)=>{const L=LIBUR_MAP[ks[i]];if(L)t.insertAdjacentHTML('beforebegin',`<span class="badge${L[2]==='C'?' c':''}">${esc(L[1])}</span>`)});
+  const r2=B.querySelector('#wr2');if(r2)r2.insertAdjacentHTML('afterend',`${field('Pelajaran minggu ini',p+'.pl')}${field('Doa spesifikku minggu ini',p+'.doa','Ya Allah, ...')}`);
+  B.insertAdjacentHTML('beforeend',`<div class="card"><div class="ch"><h3>Tracker kebiasaan</h3><span class="mute">Centang setiap hari kamu menjalankannya</span></div>${hb.length?`<div class="scroll"><table class="hbt"><tr><th></th>${ks.map(k=>`<th>${fmt(k,{weekday:'short'})}<br>${pd(k).getDate()}</th>`).join('')}<th>Jml</th></tr>${hb.map(h=>`<tr><td class="n">${esc(h.t||'(tanpa nama)')}</td>${ks.map(k=>`<td><input type="checkbox" data-k="days.${k}.hb.${h.id}" ${S.days[k]?.hb?.[h.id]?'checked':''} aria-label="${esc(h.t)} ${fmt(k,{weekday:'long'})}"></td>`).join('')}<td><b data-live="hb" data-id="${h.id}">${ks.filter(k=>S.days[k]?.hb?.[h.id]).length}/7</b></td></tr>`).join('')}</table></div>`:'<p class="mute">Belum ada kebiasaan.</p>'}<details><summary>Ubah daftar kebiasaan</summary><div class="col xb">${hb.map(h=>`<div class="row">${inp(`x.habits.${h.id}.t`,'Nama kebiasaan')}<button class="x" data-act="ldel" data-p="x.habits.${h.id}" aria-label="Hapus">×</button></div>`).join('')}<button class="lnk" data-act="ladd" data-p="x.habits">+ Tambah kebiasaan</button></div></details><p class="mute">Sholat, tilawah, air, tidur dan sedekah sudah tercatat di halaman Hari Ini, jadi tidak perlu ditulis di sini.</p></div>`)}}
+
+/* ---------- Ramadan: tambahan ---------- */
+function renderRam(){renderRam0();const R=S.x.ram,rs=S.ram.start,k=Math.min(3,Math.max(1,+R.khT||1)),r=khRange(rd,k),b='x.ram.hari.d'+rd;
+ $('#rdx').innerHTML=`<div class="callout g">Target khatam ${k} kali: <b>Juz ${r.first}${r.last>r.first?'–'+r.last:''}</b>, hal. ${r.ps}–${r.pe}</div>${cb('x.ram.kh.d'+rd,'Target tilawah hari ini selesai')}<div class="g2"><div><label class="fl">Menu sahur</label>${inp(b+'.sahur','Contoh: nasi, telur, sayur bayam')}</div><div><label class="fl">Menu berbuka</label>${inp(b+'.buka','Contoh: kurma, sup ayam')}</div></div>${rd>=21?`<div class="callout">Malam ke-${rd}, bagian dari 10 malam terakhir.</div>${inp(`x.ram.mlm.n${rd}.a`,'Amalan spesial malam ini')}${inp(`x.ram.mlm.n${rd}.d`,'Doa khusus')}${inp(`x.ram.mlm.n${rd}.p`,'Perasaan atau catatan')}`:''}`;
+ const khN=Array.from({length:30},(_,i)=>i+1).filter(n=>R.kh['d'+n]).length,prepN=RAM_PREP.filter((_,i)=>R.prep['p'+i]).length,groups=[...new Set(RAM_PREP.map(x=>x[0]))],sed=listOf(R.sed),kaj=listOf(R.kajian),sil=listOf(R.silat),dd=n=>fmt(add(rs,n),{day:'numeric',month:'short'});
+ $('#rx').innerHTML=`<div class="callout">“Barangsiapa berpuasa Ramadhan karena iman dan mengharapkan pahala dari Allah, maka dosanya yang telah lalu akan diampuni.” <b>HR. Bukhari & Muslim</b></div>
+ ${sec('ram-niat','','Niat dan target Ramadan','Tetapkan arah sejak awal',`${field('Niatku menyambut Ramadan','x.ram.niat','Bismillah, Ramadan ini aku berniat...',3)}<div class="g2"><div><label class="fl">Target sedekah</label>${inp('x.ram.tg.sedekah','Contoh: sedekah subuh setiap hari')}</div><div><label class="fl">Target hafalan</label>${inp('x.ram.tg.hafalan','Contoh: hafal QS. Al-Mulk')}</div></div>${field('Target ibadah lainnya','x.ram.target','Contoh: tarawih penuh, tahajud di 10 malam terakhir',2)}`)}
+ ${sec('ram-prep','','Persiapan H-30',`<span data-live="prep">${prepN}</span>/${RAM_PREP.length} selesai`,groups.map(g=>`<span class="sub">${esc(g)}</span>`+RAM_PREP.map((x,i)=>x[0]===g?cb(`x.ram.prep.p${i}`,esc(x[1])):'').join('')).join(''),dnum(rs)>dnum(today))}
+ ${sec('ram-khatam','','Rencana khatam Al-Qur’an',`<span data-live="khn">${khN}</span>/30 hari selesai`,`<label class="fl">Target khatam selama Ramadan</label><select data-k="x.ram.khT" data-rr="1">${[1,2,3].map(x=>`<option value="${x}" ${k===x?'selected':''}>${x} kali khatam (${x} juz per hari)</option>`).join('')}</select><div class="bar"><i data-live="khbar" style="width:${Math.round(khN/30*100)}%"></i></div><div class="callout"><b>Bagi per waktu sholat (±${20*k} halaman per hari):</b> Subuh ${2*k} hal · Dzuhur ${4*k} · Ashar ${4*k} · Maghrib ${4*k} · Isya ${6*k}.</div>${Array.from({length:30},(_,i)=>i+1).map(n=>{const q=khRange(n,k);return cb(`x.ram.kh.d${n}`,`<b>Hari ${n}</b> · Juz ${q.first}${q.last>q.first?'–'+q.last:''} · hal. ${q.ps}–${q.pe}`)}).join('')}<p class="mute">Acuan mushaf standar 604 halaman: juz 1 = hal. 1–21, juz 30 = hal. 582–604.</p>`,false)}
+ ${sec('ram-menu','','Menu sahur dan berbuka per pekan','Ide menu dan daftar belanja',[0,1,2,3,4].map(i=>`<div class="sub2"><b>Pekan ${i+1}</b> <span class="mute">· ${dd(i*7)} – ${dd(Math.min(29,i*7+6))}</span>${field('Ide menu sahur dan berbuka',`x.ram.menu.p${i}.menu`,'Sahur: ...\nBuka: ...',3)}${field('Daftar belanja',`x.ram.menu.p${i}.belanja`)}</div>`).join(''),false)}
+ ${sec('ram-sed','','Sedekah dan amal','Setiap kebaikan di Ramadan bernilai berlipat',sed.map(s=>`<div class="sub2"><div class="ch"><b>Catatan sedekah</b><button class="x" data-act="ldel" data-p="x.ram.sed.${s.id}" aria-label="Hapus">×</button></div><div class="g2">${inp(`x.ram.sed.${s.id}.tgl`,'Tanggal atau hari ke-')}${inp(`x.ram.sed.${s.id}.bentuk`,'Bentuk sedekah')}${inp(`x.ram.sed.${s.id}.nominal`,'Nominal atau deskripsi')}${inp(`x.ram.sed.${s.id}.penerima`,'Penerima')}</div>${inp(`x.ram.sed.${s.id}.niat`,'Niat')}</div>`).join('')+'<button class="lnk" data-act="ladd" data-p="x.ram.sed">+ Tambah catatan sedekah</button>',false)}
+ ${sec('ram-mlm','','10 malam terakhir','Berburu Lailatul Qadar',`<p class="mute">Lailatul Qadar lebih baik dari seribu bulan. Jangan biarkan 10 malam terakhir berlalu tanpa amal terbaik.</p>${Array.from({length:10},(_,i)=>i+21).map(n=>`<div class="sub2"><b>Malam ${n}</b> <span class="mute">· ${dd(n-2)} malam</span>${inp(`x.ram.mlm.n${n}.a`,'Amalan spesial yang dilakukan')}${inp(`x.ram.mlm.n${n}.d`,'Doa khusus')}${inp(`x.ram.mlm.n${n}.p`,'Perasaan atau catatan')}</div>`).join('')}`,false)}
+ ${sec('ram-kajian','','Catatan kajian','Ilmu yang ingin diamalkan',kaj.map(x=>`<div class="sub2"><div class="ch"><b>Catatan kajian</b><button class="x" data-act="ldel" data-p="x.ram.kajian.${x.id}" aria-label="Hapus">×</button></div><div class="g2">${inp(`x.ram.kajian.${x.id}.tgl`,'Tanggal atau malam ke-')}${inp(`x.ram.kajian.${x.id}.tema`,'Tema atau ustadz')}</div>${field('Poin penting',`x.ram.kajian.${x.id}.poin`,'',3)}${field('Yang ingin aku amalkan',`x.ram.kajian.${x.id}.amal`)}</div>`).join('')+'<button class="lnk" data-act="ladd" data-p="x.ram.kajian">+ Tambah catatan kajian</button>',false)}
+ ${sec('ram-leb','','Persiapan Lebaran','Checklist, zakat fitrah dan silaturahmi',`${LEB_PREP.map((x,i)=>cb(`x.ram.leb.l${i}`,esc(x))).join('')}<h3>Zakat fitrah</h3><div class="g2"><div><label class="fl">Jumlah jiwa</label>${inp('x.ram.zakat.jiwa','Contoh: 4','text','inputmode="numeric"')}</div><div><label class="fl">Besaran per jiwa (Rp)</label>${inp('x.ram.zakat.per','Cek ketetapan BAZNAS daerahmu','text','inputmode="numeric"')}</div></div><div class="sum"><span>Total zakat fitrah</span><b data-live="zakat">${rp(num(R.zakat.jiwa)*num(R.zakat.per))}</b></div><h3>Silaturahmi dan angpao</h3>${sil.map(s=>`<div class="sub2"><div class="row"><input type="checkbox" data-k="x.ram.silat.${s.id}.d" ${s.d?'checked':''} aria-label="Sudah">${inp(`x.ram.silat.${s.id}.nama`,'Nama atau keluarga')}<button class="x" data-act="ldel" data-p="x.ram.silat.${s.id}" aria-label="Hapus">×</button></div><div class="g2">${inp(`x.ram.silat.${s.id}.hub`,'Hubungan atau catatan')}${inp(`x.ram.silat.${s.id}.angpao`,'Angpao (Rp)','text','inputmode="numeric"')}</div></div>`).join('')}<button class="lnk" data-act="ladd" data-p="x.ram.silat">+ Tambah keluarga atau teman</button><div class="sum"><span>Total angpao</span><b data-live="angpao">${rp(sil.reduce((a,s)=>a+num(s.angpao),0))}</b></div>`,false)}
+ ${sec('ram-eval','','Evaluasi Ramadan','Isi di akhir Ramadan',field('Ibadah apa yang paling terjaga?','x.ram.ev.terjaga')+field('Apa yang belum maksimal?','x.ram.ev.belum')+field('Kebiasaan baik yang ingin aku bawa setelah Ramadan','x.ram.ev.bawa')+field('Catatan evaluasi','x.ram.evaluasi','',3),false)}
+ ${sec('ram-doa','','Doa dan niat Ramadan','',RAM_DOA.map(x=>doaCard(x)).join(''),false)}`}
+
+/* ---------- Mimpi ---------- */
+function renderMimpi(){$('#mlist').innerHTML=S.mimpi.map((m,ix)=>{const dn=m.l.filter(x=>x.d).length,k=KAT.find(x=>x.k===m.k)||KAT[6],p='mimpi.'+ix;return `<div class="card mi" data-m="${m.id}"><label class="mimg">${m.img?`<img src="${m.img}" alt="">`:`<span>${k.e}<small>Ketuk untuk menambah gambar mimpi</small></span>`}${m.ok?'<em>Alhamdulillah tercapai</em>':''}<input type="file" accept="image/*" data-img="${p}.img"></label><div class="ch"><h3>${esc(m.j)}</h3><span class="mute">${dn}/${m.l.length}</span></div><span class="sub">${esc(k.t)}${m.tg?' · target '+esc(m.tg):''}</span>${m.n?`<p class="mute">Niat: ${esc(m.n)}</p>`:''}${m.doa?`<p class="quote">${esc(m.doa)}</p>`:''}<div class="bar"><i style="width:${m.l.length?dn/m.l.length*100:0}%"></i></div>${m.l.map((x,j)=>`<div class="row"><input type="checkbox" data-ml="${j}" ${x.d?'checked':''} id="m${m.id}l${j}"><label for="m${m.id}l${j}">${esc(x.t)}</label></div>`).join('')}<form class="row" data-ma><input placeholder="Langkah konkret minggu ini" aria-label="Langkah baru" required><button class="btn">Tambah</button></form>
+ <details><summary>Ubah detail mimpi</summary><div class="col xb"><label class="fl">Mimpiku</label>${inp(p+'.j')}<label class="fl">Kategori</label><select data-k="${p}.k" data-rr="1">${KAT.map(x=>`<option value="${x.k}" ${x.k===k.k?'selected':''}>${x.e} ${esc(x.t)}</option>`).join('')}</select><p class="mute">${esc(k.d)}</p>${field('Niat Bismillah',p+'.n','Bismillah, aku berniat...')}${field('Doa khususku',p+'.doa','Ya Allah, mudahkan...',3)}<label class="fl">Target waktu</label>${inp(p+'.tg','Contoh: Ramadan 2027')}<label class="chk"><input type="checkbox" data-k="${p}.ok" data-rr="1" ${m.ok?'checked':''}><span>Alhamdulillah, mimpi ini sudah tercapai</span></label>${m.img?`<button class="del" data-act="pdel" data-p="${p}.img">Hapus gambar</button>`:''}</div></details><button class="del" data-md>Hapus mimpi</button></div>`}).join('')||'<p class="mute">Belum ada mimpi. Tulis satu di atas.</p>';
+ const d=S.mimpi.filter(m=>(m.doa||'').trim());
+ $('#mx').innerHTML=`${d.length?`<div class="card y"><h3>Mimpi dan doa hidupku</h3><p class="mute">Baca setiap hari sambil berdoa.</p>${d.map(m=>`<div class="af"><span>${m.ok?'✓':'·'}</span><div><b>${esc(m.j)}</b><div class="mute">${esc(m.doa)}</div></div></div>`).join('')}<p class="mute">Setiap mimpi yang kamu doakan adalah ikhtiar yang sudah dimulai.</p></div>`:''}<div class="callout"><b>Cara memakai papan ini</b><ol><li>Tambahkan gambar yang mewakili mimpimu.</li><li>Tulis niat dan doa yang tulus.</li><li>Tentukan 1 sampai 3 langkah konkret minggu ini.</li><li>Lihat papan ini setiap hari sambil berdoa, dan perbarui langkahmu.</li></ol></div>`}
+$('#mk').innerHTML=KAT.map(x=>`<option value="${x.k}">${x.e} ${esc(x.t)}</option>`).join('');
+
+/* ---------- Doa ---------- */
+let doaF='Semua';
+function renderDoa(){const ch=['Semua','★ Favorit',...DOA_CATS],l=doaF==='Semua'?DOAX:doaF==='★ Favorit'?DOAX.filter(d=>S.x.fav[d.i]):DOAX.filter(d=>d.c===doaF);
+ $('#dchips').innerHTML=ch.map(c=>`<button class="pill" data-act="dcat" data-v="${esc(c)}" aria-pressed="${doaF===c}">${esc(c)}</button>`).join('');
+ $('#dlist').innerHTML=l.map(d=>doaCard(d,true)).join('')||'<p class="mute">Belum ada doa favorit. Ketuk bintang pada doa yang ingin kamu simpan.</p>';$('#dcount').textContent=DOAX.length+' doa';const q=$('#dq').value;if(q)filterDoa(q)}
+function filterDoa(v){v=v.trim().toLowerCase();if(v&&doaF!=='Semua'){doaF='Semua';renderDoa();return}let n=0;document.querySelectorAll('#dlist .doa').forEach(c=>{const s=!v||c.dataset.txt.includes(v);c.hidden=!s;if(s)n++});$('#dnone').hidden=n>0}
+function renderSD(){const L=S.x.suratDiri.slice().reverse();$('#sdlist').innerHTML=L.map(x=>{const sealed=x.open>today&&!x.opened;return `<div class="letter"><span class="mute">${fmt(x.d,{day:'numeric',month:'long',year:'numeric'})} · dibuka ${fmt(x.open,{day:'numeric',month:'long',year:'numeric'})}</span>${sealed?`<p>Tersegel. Sabar sedikit lagi, surat ini untuk dirimu di tanggal itu.</p><button class="del" data-act="sdopen" data-id="${x.id}">Buka sekarang</button>`:`<p>${esc(x.t)}</p>`}<button class="del" data-act="sddel" data-id="${x.id}">Hapus surat</button></div>`}).join('')}
+$('#sdopen').value=add(today,91);$('#sdopen').min=add(today,1);
+$('#sdtpl').onclick=()=>{$('#sdt').value=`Bismillah...\n\nUntuk diriku pada ${fmt($('#sdopen').value||add(today,91),{day:'numeric',month:'long',year:'numeric'})}:\n\nHari ini aku merasa...\n\n\nYang sedang aku perjuangkan sekarang...\n\n\nHarapanku 3 bulan ke depan...\n\n\nPesan untuk diriku yang lebih baik nanti...\n\n\nDengan penuh doa dan cinta,\nAku, ${fmt(today,{day:'numeric',month:'long',year:'numeric'})}`};
+$('#sdform').onsubmit=ev=>{ev.preventDefault();const t=$('#sdt').value.trim();if(!t)return;S.x.suratDiri.push({id:uid(),d:today,open:$('#sdopen').value||add(today,91),t});$('#sdt').value='';save();renderSD();toast('Surat tersimpan dan tersegel')};
+$('#sttpl').onclick=()=>{$('#st').value=`Bismillahirrahmanirrahim...\n\nYa Allah, hari ini ${fmt(today,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}.\n\nYa Allah, aku ingin bercerita tentang apa yang sedang aku rasakan...\n\n\nYa Allah, yang aku minta dari-Mu hari ini...\n\n\nYa Allah, yang paling aku takuti adalah...\n\n\nYa Allah, aku berjanji akan terus berikhtiar, karena aku percaya Engkau tidak pernah menyia-nyiakan doa hamba-Mu...\n\nDengan penuh harap dan cinta,\nHamba-Mu yang sedang belajar ikhlas`;$('#st').focus()};
+function renderDoaPage(){renderDoa();renderSurat();renderSD()}
+
+/* ---------- Halaman baru: afirmasi, syukur, muhasabah, bonus ---------- */
+function renderAf(){const mine=listOf(S.x.afku);
+ $('#x-afirmasi').innerHTML=`<h1>Afirmasi islami</h1><p class="mute">Pilih, baca, hayati.</p>${ayatCard(AYT[8])}<div class="callout">Dalam kerangka islami, afirmasi adalah <b>pernyataan iman</b>: pengakuan atas kuasa Allah, keyakinan pada janji-Nya, dan niat yang tulus dalam ikhtiar. Kita berdoa kepada Allah, lalu bergerak.</div>
+ ${sec('afku','','Afirmasi harianku','Muncul bergiliran di halaman Hari Ini',mine.map(a=>`<div class="row">${inp(`x.afku.${a.id}.t`,'Tulis afirmasimu')}<button class="btn ghost" data-act="afuse" data-t="${esc(a.t||'')}">Pakai</button><button class="x" data-act="ldel" data-p="x.afku.${a.id}" aria-label="Hapus">×</button></div>`).join('')+'<button class="lnk" data-act="ladd" data-p="x.afku">+ Tambah afirmasi</button>')}
+ ${AF_KAT.map((k,ki)=>sec('afk'+ki,'',esc('Afirmasi '+k.t),esc(k.s),k.a.map(a=>`<div class="af"><q>${esc(a)}</q><button class="btn ghost" data-act="afuse" data-t="${esc(a)}">Pakai hari ini</button></div>`).join('')+`<button class="lnk" data-act="afkat" data-k="${ki}">Simpan semua ke afirmasi harianku</button>`,false)).join('')}
+ <div class="callout"><b>Cara memakai afirmasi</b><ol><li>Pilih 1 sampai 3 afirmasi yang paling menyentuh hatimu hari ini.</li><li>Baca dengan suara pelan atau dalam hati, sambil meresapi maknanya.</li><li>Gabungkan dengan doa kepada Allah agar niat ini dikuatkan.</li><li>Tulis ulang di jurnalmu sebagai komitmen harian.</li><li>Ulangi setiap pagi selama 21 hari.</li></ol><p>Afirmasi terbaik adalah yang keluar dari hatimu sendiri. Buat versimu!</p></div>`}
+function renderSy(){const ks=Array.from({length:30},(_,i)=>add(today,i-29)),has=k=>(S.days[k]?.sy||[]).some(x=>(x||'').trim()),dn=ks.filter(has).length,en=Object.keys(S.days).filter(k=>k<=today&&has(k)).sort().reverse().slice(0,40);
+ const DS=[{i:'sy1',c:'Doa Syukur',t:'Doa Atas Kesempurnaan Nikmat',ar:'الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ',la:'Alḥamdulillāhilladzī bini‘matihī tatimmuṣ-ṣāliḥāt.',tr:'Segala puji bagi Allah yang dengan nikmat-Nya kebaikan-kebaikan menjadi sempurna.',w:'Setiap kali merasakan nikmat atau mendapat kabar baik.'},DOAL.find(x=>x.i==='b2'),{i:'sy3',c:'Doa Syukur',t:'Doa Penerimaan Amal',ar:'رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ',la:'Rabbanā taqabbal minnā, innaka antas-samī‘ul-‘alīm.',tr:'Ya Tuhan kami, terimalah (amal) dari kami. Sesungguhnya Engkaulah Yang Maha Mendengar lagi Maha Mengetahui.',w:'Setelah menyelesaikan amal kebaikan.'}];
+ $('#x-syukur').innerHTML=`<h1>Daftar syukurku</h1><p class="mute">Syukur adalah pintu keberkahan yang tidak pernah tertutup.</p>${ayatCard(AYT[7])}<div class="callout">Syukur bukan hanya ucapan Alhamdulillah, tapi sikap hati yang menyadari bahwa setiap nafas dan setiap keadaan adalah nikmat dari Allah. Tulis 3 syukurmu setiap malam di halaman <a href="#hari-ini">Hari Ini</a>, semuanya terkumpul di sini.</div>
+ <div class="card"><div class="ch"><h3>Tantangan syukur 30 hari</h3><span class="mute">${dn}/30 hari terisi</span></div><p class="mute">${dn>=30?'MasyaAllah, lengkap 30 hari!':dn>=21?'Sedikit lagi!':dn>=7?'Istiqamah, terus melangkah!':'Bismillah, mulai malam ini.'}</p><div class="g30">${ks.map((k,i)=>`<i class="${has(k)?'on':''}${k===today?' td':''}" title="${fmt(k,{day:'numeric',month:'short'})}">${i+1}</i>`).join('')}</div><p class="mute">30 hari terakhir sampai hari ini.</p></div>
+ <h3>Riwayat syukurmu</h3><div class="hl">${en.map(k=>`<button class="hr sy" data-go="${k}"><span><b>${fmt(k,{weekday:'long',day:'numeric',month:'long'})}</b>${S.days[k].sy.filter(x=>(x||'').trim()).map(x=>`<span class="s">${esc(x)}</span>`).join('')}</span></button>`).join('')||'<p class="mute">Belum ada catatan syukur. Mulai malam ini di halaman Hari Ini.</p>'}</div>
+ ${sec('syukur-hadits','','Koleksi ayat dan hadits syukur','',`<div class="af"><q>Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah nikmat kepadamu, tetapi jika kamu mengingkari nikmat-Ku, maka pasti azab-Ku sangat berat. <b>QS. Ibrahim: 7</b></q></div><div class="af"><q>Dua nikmat yang banyak manusia tertipu di dalamnya: kesehatan dan waktu luang. <b>HR. Bukhari</b></q></div><div class="af"><q>Pandanglah orang yang berada di bawahmu (dalam urusan dunia) dan jangan memandang orang yang berada di atasmu, karena hal itu lebih layak membuatmu tidak meremehkan nikmat Allah kepadamu. <b>HR. Bukhari & Muslim</b></q></div><div class="af"><q>Barangsiapa tidak bersyukur atas yang sedikit, maka ia tidak akan bisa bersyukur atas yang banyak. <b>HR. Ahmad</b></q></div>`,false)}
+ ${sec('syukur-doa','','Doa-doa syukur','Ucapkan setiap kali merasakan nikmat',DS.map(x=>doaCard(x)).join(''),false)}<p class="mute" style="text-align:center">Mulailah dari satu baris tulisan. Satu nikmat. Satu Alhamdulillah yang tulus.</p>`}
+function renderMz(arg){const d=/^\d{4}-\d\d-\d\d$/.test(arg||'')&&arg<=today?arg:today,b='days.'+d,e=day(d);
+ $('#x-muhasabah').innerHTML=`<h1>Sesi muhasabah harian</h1><p class="mute">Menengok hati sebelum hari benar-benar selesai.</p><div class="per"><a class="pv" href="#muhasabah/${add(d,-1)}" aria-label="Hari sebelumnya">‹</a><b>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}<small class="mute">${esc(hijS(d))}</small></b>${d<today?`<a class="pv" href="#muhasabah/${add(d,1)}" aria-label="Hari berikutnya">›</a>`:'<span class="pv" aria-hidden="true"></span>'}</div>
+ <div class="callout">Umar bin Khattab radhiyallahu ‘anhu mengingatkan: <i>“Hisablah diri kalian sebelum kalian dihisab.”</i> Dengan bermuhasabah, kita belajar jujur pada diri, mensyukuri nikmat Allah, memperbaiki yang kurang, dan menutup hari dengan taubat serta harapan baru.</div>
+ ${ayatCard({ar:'يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنْظُرْ نَفْسٌ مَا قَدَّمَتْ لِغَدٍ ۖ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ',la:'Yā ayyuhallażīna āmanuttaqullāha waltanẓur nafsum mā qaddamat ligad, wattaqullāh, innallāha khabīrum bimā ta‘malūn.',tr:'Wahai orang-orang yang beriman! Bertakwalah kepada Allah dan hendaklah setiap diri memperhatikan apa yang telah diperbuatnya untuk hari esok. Bertakwalah kepada Allah. Sungguh, Allah Mahateliti terhadap apa yang kamu kerjakan.',ref:'QS. Al-Hasyr: 18'},'Ayat pembuka')}
+ <div class="card">${field('Nikmat apa yang Allah berikan hari ini?',b+'.mz.nikmat','',3)}${MQ.map((q,j)=>field(esc(q),`${b}.mq.${j}`)).join('')}${field('Apa yang aku ikhlaskan hari ini?',b+'.mz.ikhlas','',3)}<p class="mute">Jawaban di sini tersambung dengan kartu Muhasabah di halaman Hari Ini.</p></div>
+ <div class="card y"><h3>Doa penutup hariku</h3>${doaCard(DOAL.find(x=>x.i==='m2'))}</div><p class="mute" style="text-align:center">Tutup harimu dengan hati yang bersih. Besok adalah kesempatan baru dari Allah.</p>`}
+function renderBonus(){$('#x-bonus').innerHTML=`<h1>Bonus unduhan</h1><p class="mute">Bonus spesial untuk pemilik Ikhtiar Jalur Langit. Unduh dan pakai kapan saja.</p>
+ <div class="card g"><h3>Semua bonus dalam satu folder</h3><p>E-book, checklist, dan wallpaper. Unduh sekaligus dari satu folder Google Drive.</p><a class="btn" href="${BONUS.semua}" target="_blank" rel="noopener">Buka folder semua bonus</a></div>
+ <div class="cols"><div class="card"><h3>E-book 100 Doa Ikhtiar Muslim</h3><p>100 doa pilihan dengan teks Arab, latin, terjemahan dan waktu membaca: rezeki, keluarga, kesehatan, karir dan ilmu, ketenangan hati, dan lainnya.</p><a class="btn" href="${BONUS.pdfDoa}" target="_blank" rel="noopener">Unduh PDF doa</a></div>
+ <div class="card"><h3>Checklist Ikhtiar 21 Hari</h3><p>Tracker 21 hari untuk dicetak: sholat, tilawah, dzikir, sedekah, jurnal. Tempel di tempat ibadahmu.</p><div class="pills">${BONUS.checklist.map(c=>`<a class="btn ghost" href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])}</a>`).join('')}</div></div>
+ <div class="card"><h3>Wallpaper islami</h3><p>Wallpaper HP dengan warna yang tenang untuk lockscreen dan home screen, pengingat sepanjang hari.</p><a class="btn" href="${BONUS.wallpaper}" target="_blank" rel="noopener">Buka semua wallpaper</a></div></div><p class="mute">File bonus dibuka di Google Drive.</p>`}
+
+/* ---------- Modul 0–5 ---------- */
+function modProg(i){ const n = MOD_INFO[i][2]; let d = 0; for(let j=0;j<n;j++) if(getP(`x.modul.m${i}.c${j}`)) d++; return {d, n}; }
+function closing(i, items){ return `<h3>Checklist Penutup Modul</h3><div class="card" style="padding:6px 14px">${items.map((t,j) => cb(`x.modul.m${i}.c${j}`, esc(t), 'keep')).join('')}</div>`; }
+function rModulList(){
+return `
+${header('Perjalanan Ikhtiarmu', 'Kerjakan urut. Satu modul sehari sudah luar biasa.')}
+<div class="callout g"><div class="ar c" style="font-size:20px">وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ</div><div class="small ctr">“Dan barangsiapa bertawakal kepada Allah, niscaya Allah akan mencukupkan (keperluan)nya.” — QS. At-Thalaq: 3</div></div>
+${MOD_INFO.map((m,i) => { const p = modProg(i); const done = p.d >= p.n; return `<a class="mod ${done?'done':''}" href="#modul/${i}"><span class="n">${done?'✓':i}</span><span class="t"><b>Modul ${i} — ${esc(m[0])}</b><span>${esc(m[1])}</span><div class="bar"><i style="width:${Math.round(p.d/p.n*100)}%"></i></div></span></a>`; }).join('')}`;
+}
+function rModul(i){
+if(!(i >= 0 && i <= 5)) return rModulList();
+const b = `x.modul.m${i}`; let body = '';
+if(i === 0) body = `
+<div class="prose"><p>Selamat datang, sahabat yang sedang belajar merapikan hati dan hari. Ini adalah ruang journaling kecil yang insyaAllah menenangkan, menuntun, dan menguatkan. Di sini kita tidak mengejar “sempurna”, tapi belajar hadir dan bertumbuh pelan-pelan bersama Allah. Bismillah — semoga setiap tulisan menjadi amal yang ringan, namun bermakna.</p></div>
+<h3>Cara Pakai Jurnal Ini</h3>
+<ol class="ol"><li>Mulai dari Modul 0 ini, baca pelan-pelan sampai paham alurnya.</li><li>Buka modul sesuai urutan, lalu tulis jawabanmu langsung di kolom yang tersedia — semuanya tersimpan otomatis.</li><li>Isi halaman <a href="#hari-ini">Hari Ini</a> setiap hari (5–10 menit): niat pagi, amalan, dan syukur malam. Progresmu tercatat di <a href="#tracker">Tracker 30 Hari</a>.</li><li>Rencanakan agenda, target 2027, dan persiapan Ramadhan di menu <a href="#rencana">Rencana</a>.</li><li>Setiap akhir pekan, isi <a href="#rencana">Refleksi Mingguan</a> untuk mengevaluasi dengan lembut, tanpa menghakimi diri.</li><li>Akhir bulan, lengkapi <a href="#rencana">Refleksi Bulanan</a>, lalu tulis <a href="#doa">Surat untuk Diriku</a>.</li></ol>
+<h3>Mindset Sebelum Mulai</h3>
+<div class="callout g"><h4>Luruskan niat</h4>Journaling ini bukan untuk terlihat “baik”, tapi untuk mendekat kepada Allah dan memperbaiki diri setahap demi setahap.</div>
+<div class="callout"><h4>Rahmah pada diri sendiri</h4>Allah Maha Penyayang — maka kita pun belajar lembut pada diri saat jatuh, lalu bangkit lagi.</div>
+<div class="callout b"><h4>Ikhtiar + tawakkal</h4>Lakukan bagianmu dengan sungguh-sungguh, lalu serahkan hasilnya kepada Allah dengan tenang.</div>
+<div class="callout r"><h4>Penting: di mana jurnalmu disimpan?</h4>Semua tulisanmu tersimpan <b>di perangkat ini saja</b> (privat). Selalu buka dari browser yang sama, jangan hapus data browser, dan buat cadangan seminggu sekali di <a href="#riwayat">menu Riwayat → Cadangan data</a>.</div>
+${closing(0, ['Aku sudah menyiapkan waktu tenang (±10 menit) dan tempat yang nyaman.','Aku sudah berniat menulis dengan jujur, tanpa menyalahkan diri.','Aku sudah memilih jam rutin (pagi/malam) untuk memulai ikhtiar harian.'])}`;
+if(i === 1) body = `
+<div class="prose"><p>Self-awareness adalah langkah awal ikhtiar yang lebih terarah. Saat kita mengenali kondisi diri dengan jujur — apa yang sedang lelah, apa yang perlu dirapikan, dan apa yang Allah titipkan sebagai potensi — kita jadi lebih mudah memilih langkah kecil yang tepat. Mengenali diri bukan berarti sibuk menghakimi kekurangan, tapi belajar membaca keadaan hati dan hidup dengan lembut, lalu memperbaikinya satu per satu karena Allah.</p></div>
+<h3>Self-Assessment 6 Area Hidup</h3>
+<p class="small muted">Isi dengan tenang. Skor 1 = “sangat perlu perhatian”, skor 10 = “sudah terasa baik dan stabil”.</p>
+<div class="card" data-live="m1bars">${m1Bars()}</div>
+${AREAS.map((a,j) => `<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(a)}</b><select class="in" style="width:110px" data-k="${b}.s${j}"><option value="">Skor</option>${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}" ${String(getP(`${b}.s${j}`))===String(n)?'selected':''}>${n}</option>`).join('')}</select></div>${field('Yang aku rasakan', `${b}.r${j}`, '', 2)}${field('Yang aku inginkan', `${b}.w${j}`, '', 2)}</div>`).join('')}
+<h3>Identifikasi 3 Area Prioritasmu</h3>
+<p class="small muted">Pilih 3 area yang paling perlu kamu rawat terlebih dahulu. Ikhtiar yang kecil dan fokus lebih mudah dijaga.</p>
+${[0,1,2].map(p => `<div class="card"><label class="fl" style="margin-top:0">Prioritas ${p+1}</label><select class="in" data-k="${b}.p${p}a"><option value="">Pilih area</option>${AREAS.map(a => `<option ${getP(`${b}.p${p}a`)===a?'selected':''}>${esc(a)}</option>`).join('')}</select>${field('Alasanku memilih area ini', `${b}.p${p}b`)}${field('Langkah kecil yang bisa aku mulai', `${b}.p${p}c`)}</div>`).join('')}
+<h3>Journaling Refleksi Diri</h3>
+${field('Saat melihat enam area hidupku hari ini, bagian mana yang paling membutuhkan kelembutan dan perhatian dariku?', `${b}.q0`, '', 3)}
+${field('Pola apa yang sering berulang dalam hidupku — baik yang mendekatkan aku kepada Allah maupun yang membuatku menjauh dari tujuan?', `${b}.q1`, '', 3)}
+${field('Jika aku hanya boleh memilih satu langkah kecil untuk memulai perubahan minggu ini, langkah apa yang paling realistis dan paling bernilai di sisi Allah?', `${b}.q2`, '', 3)}
+${closing(1, ['Aku sudah mengisi self-assessment dengan jujur tanpa menghakimi diri.','Aku sudah memilih 3 area prioritas yang ingin kurawat terlebih dahulu.','Aku sudah menentukan minimal 1 langkah kecil yang bisa kulakukan mulai hari ini.'])}`;
+if(i === 2) body = `
+<div class="prose"><p>Setiap ikhtiar akan terasa lebih ringan ketika dimulai dari niat yang benar. Dalam Islam, niat bukan sekadar “alasan melakukan sesuatu”, tapi arah hati yang menentukan nilai dari amal kita. Rasulullah ﷺ bersabda: <i>“Innamal a‘mālu binniyyāt”</i> — sesungguhnya setiap amal tergantung pada niatnya. Maka sebelum menyusun target, rutinitas, atau mimpi, kita belajar bertanya dengan lembut: untuk siapa aku melakukan ini?</p></div>
+<h3>Framework NTR: Niat · Tujuan · Ridha</h3>
+<div class="callout g"><h4>N — Niat</h4>Niat adalah arah awal hati. Ia membantu kita membedakan ikhtiar yang hanya mengejar validasi manusia dengan ikhtiar yang diniatkan sebagai ibadah kepada Allah.</div>
+${field('Aku ingin memulai ikhtiar ini karena:', `${b}.n0`)}${field('Hal yang ingin aku luruskan dari niatku:', `${b}.n1`)}${field('Aku ingin Allah ridha karena:', `${b}.n2`)}
+<div class="callout"><h4>T — Tujuan</h4>Tujuan membuat langkah lebih jelas. Tidak harus besar atau terlihat hebat; yang penting membawa kebaikan, pertumbuhan, dan tanggung jawab yang Allah titipkan.</div>
+${field('Tujuan utama yang ingin aku capai:', `${b}.t0`)}${field('Manfaatnya untuk diriku:', `${b}.t1`)}${field('Manfaatnya untuk keluarga, sekitar, atau umat:', `${b}.t2`)}
+<div class="callout b"><h4>R — Ridha</h4>Ridha mengingatkan bahwa hasil akhir tetap milik Allah. Kita berusaha sungguh-sungguh, tapi hati belajar tenang menerima proses, waktu, dan ketetapan-Nya.</div>
+${field('Hal yang perlu aku serahkan kepada Allah:', `${b}.r0`)}${field('Ketakutan yang ingin aku lepaskan:', `${b}.r1`)}${field('Bentuk tawakkal yang bisa aku latih hari ini:', `${b}.r2`)}
+<h3>Ikrar Ikhtiarku</h3>
+<div class="callout w small"><b>Contoh:</b> Bismillah, aku memulai ikhtiar ini karena Allah. Aku ingin menjadi pribadi yang lebih teratur, lebih tenang, dan lebih bertanggung jawab atas amanah hidupku. Aku akan berusaha dengan langkah kecil yang mampu kujaga, lalu menyerahkan hasilnya kepada Allah dengan hati yang ridha.</div>
+${ta(`${b}.ikrar`, 'Bismillah, aku memulai ikhtiar ini karena...\nAku ingin...\nAku akan berusaha dengan...\nYa Allah, bantu aku untuk...', 6)}
+<h3>Doa Pembuka Ikhtiar</h3>${doaCard(DOAL.find(x => x.i === 'i3'))}
+${closing(2, ['Aku sudah menuliskan niat utama dari ikhtiarku.','Aku sudah memahami tujuan yang ingin kucapai dengan lebih jernih.','Aku sudah menyerahkan hasil akhirnya kepada Allah dengan hati yang lebih tenang.'])}`;
+if(i === 3) body = `
+<div class="prose"><p>Motivasi itu indah, tapi sering naik turun. Ada hari ketika semangat terasa penuh, ada juga hari ketika hati lelah dan badan ingin berhenti. Karena itu, kita tidak hanya butuh motivasi — kita butuh sistem kecil yang membantu kita tetap bergerak meski pelan. Rutinitas harian bukan dibuat untuk membebani, tapi untuk menuntun langkah agar lebih terarah, ringan dijalani, dan tetap kembali kepada Allah.</p></div>
+<h3>Framework PIK: Plan · Ikhtiar · Khouf</h3>
+<div class="callout g"><h4>Plan — Rencanakan dengan Sadar</h4>Menata niat dan langkah sebelum hari berjalan terlalu jauh. Dengan rencana sederhana, kita belajar memilih hal yang paling penting, bukan sekadar sibuk.</div>
+${field('Hari ini aku ingin fokus pada:', `${b}.p0`)}${field('1 hal utama yang perlu kuselesaikan:', `${b}.p1`)}${field('1 kebaikan kecil yang ingin kulakukan karena Allah:', `${b}.p2`)}
+<div class="callout"><h4>Ikhtiar — Bergerak dengan Langkah Kecil</h4>Ikhtiar adalah bagian kita: melakukan yang mampu dilakukan hari ini. Tidak harus besar, tidak harus sempurna — yang penting ada langkah nyata yang dijaga dengan jujur dan konsisten.</div>
+${field('Langkah kecil yang akan kulakukan pagi ini:', `${b}.i0`)}${field('Langkah kecil yang akan kulakukan siang ini:', `${b}.i1`)}${field('Langkah kecil yang akan kulakukan malam ini:', `${b}.i2`)}
+<div class="callout b"><h4>Khouf — Evaluasi dengan Takut dan Harap kepada Allah</h4>Menutup hari dengan hati yang jujur: takut jika lalai, namun tetap berharap luas pada rahmat Allah. Evaluasi bukan untuk menyalahkan diri, tapi untuk kembali pulang kepada-Nya.</div>
+${field('Hal yang kusyukuri hari ini:', `${b}.k0`)}${field('Hal yang perlu kuperbaiki dengan lembut:', `${b}.k1`)}${field('Doa yang ingin kupanjatkan malam ini:', `${b}.k2`)}
+<h3>Contoh Template Daily System</h3>
+<div class="tw"><table><thead><tr><th>Waktu</th><th>Fokus</th><th>Contoh Aktivitas</th><th>Catatan Hati</th></tr></thead><tbody>
+<tr><td><b>Pagi</b></td><td>Menata niat & energi</td><td style="white-space:normal;min-width:200px">Shalat, dzikir pagi, minum air, tulis 1 prioritas hari ini</td><td style="white-space:normal;min-width:160px">Apa niatku hari ini?</td></tr>
+<tr><td><b>Siang</b></td><td>Menjaga langkah</td><td style="white-space:normal">Kerjakan tugas utama, makan dengan sadar, istirahat sebentar</td><td style="white-space:normal">Apakah aku masih berjalan sesuai niat?</td></tr>
+<tr><td><b>Malam</b></td><td>Evaluasi & tawakkal</td><td style="white-space:normal">Review hari, journaling singkat, doa, siapkan rencana besok</td><td style="white-space:normal">Apa yang perlu kuserahkan kepada Allah?</td></tr>
+</tbody></table></div>
+<div class="callout g"><h4>Lanjutkan ke halaman Hari Ini</h4>Setelah memahami sistem harianmu, pakai halaman Hari Ini setiap hari. Tracker 30 Hari akan terisi otomatis dari situ.<div class="btns"><a class="btn sm" href="#hari-ini">Buka Hari Ini</a><a class="btn ghost sm" href="#tracker">Lihat Tracker</a></div></div>
+${closing(3, ['Aku sudah memahami bahwa sistem membantu saat motivasi naik turun.','Aku sudah membuat gambaran rutinitas pagi, siang, dan malam yang realistis.','Aku siap memakai halaman Hari Ini & Tracker untuk menjaga ikhtiar kecilku.'])}`;
+if(i === 4){
+const W = [
+['Minggu 1: Mengenal Diri','Melihat diri dengan jujur dan lembut — bukan untuk menghakimi, tapi memahami apa yang sedang Allah izinkan hadir dalam hidupmu.',['Apa yang paling sering memenuhi pikiranku akhir-akhir ini?','Bagian mana dari diriku yang paling membutuhkan istirahat dan perhatian?','Apa kebiasaan kecil yang membuatku merasa lebih dekat kepada Allah?','Apa hal yang sering membuatku menunda kebaikan?','Saat aku merasa lelah, biasanya aku membutuhkan apa?','Nilai hidup apa yang ingin lebih kujaga mulai minggu ini?','Jika aku berbicara kepada diriku dengan lebih lembut, kalimat apa yang ingin kudengar?']],
+['Minggu 2: Ikhtiar & Tindakan','Mengubah kesadaran menjadi langkah. Bukan perubahan besar sekaligus, tapi ikhtiar kecil yang bisa dijaga karena Allah.',['Satu langkah kecil apa yang bisa kulakukan hari ini untuk mendekat pada tujuanku?','Apa tugas yang paling penting untuk kuselesaikan, bukan hanya yang paling mendesak?','Hal apa yang perlu kukurangi agar energiku lebih terjaga?','Apa bentuk ikhtiar yang selama ini sudah kulakukan, tapi sering tidak kuhargai?','Jika hari ini tidak berjalan sempurna, bagaimana aku tetap bisa kembali bergerak?','Apa distraksi terbesar yang perlu kusadari minggu ini?','Bagaimana caraku menjadikan aktivitas hari ini sebagai bagian dari ibadah?']],
+['Minggu 3: Hubungan & Lingkungan','Melihat hubungan dengan keluarga, teman, pekerjaan, dan lingkungan — karena ikhtiar kita juga tumbuh dari ruang yang kita rawat.',['Siapa orang yang ingin lebih kuhargai kehadirannya minggu ini?','Hubungan mana yang membuatku merasa tenang dan lebih dekat pada kebaikan?','Batasan sehat apa yang perlu kubuat agar hatiku lebih terjaga?','Apa kebaikan kecil yang bisa kuberikan kepada keluarga atau orang terdekat?','Lingkungan seperti apa yang membantuku bertumbuh?','Apa yang perlu kumaafkan — pada orang lain atau pada diriku sendiri?','Bagaimana aku bisa menjadi sebab kebaikan bagi seseorang hari ini?']],
+['Minggu 4: Evaluasi & Masa Depan','Menengok perjalanan, mengambil pelajaran, dan menyusun arah ke depan dengan hati yang lebih ridha.',['Apa perubahan kecil yang mulai kurasakan dalam diriku?','Ikhtiar apa yang paling ingin kulanjutkan bulan depan?','Apa pelajaran terbesar yang Allah ajarkan lewat proses ini?','Bagian mana dari rutinitasku yang terasa paling membantu?','Bagian mana yang perlu disederhanakan agar lebih realistis?','Mimpi apa yang ingin kurawat dengan lebih serius dan lebih sabar?','Jika aku gagal di beberapa hari, apa yang tetap bisa kusyukuri dari prosesku?','Doa apa yang ingin terus kuulang untuk masa depanku?','Satu komitmen kecil apa yang ingin kubawa setelah menyelesaikan modul ini?']]
+];
+body = `
+<div class="prose"><p>Journaling islami adalah cara lembut untuk merapikan isi hati di hadapan Allah. Lewat tulisan, kita belajar mengenali rasa, menata pikiran, mengevaluasi ikhtiar, dan mengembalikan segala urusan kepada-Nya. Journaling bisa menjadi “senjata” untuk menjaga kesadaran: agar hati tidak mudah larut dalam lelah, langkah tidak kehilangan arah, dan niat tetap kembali kepada Allah.</p></div>
+<h3>Teknik Journaling 10 Menit Pagi</h3>
+<div class="callout g small">Duduk tenang, baca basmalah, lalu katakan dalam hati: “Ya Allah, hari ini aku ingin menjalani hari karena-Mu.”</div>
+${['Apa yang sedang aku rasakan pagi ini?','Apa yang membuat hatiku penuh atau berat?','Hari ini, satu hal penting yang ingin aku jaga adalah:','Langkah kecil yang realistis untuk kulakukan:','Nikmat Allah yang ingin kusadari pagi ini:','Cara aku menjaga nikmat itu hari ini:','Ya Allah, mudahkan aku untuk...','Ya Allah, lindungi hatiku dari...'].map((q,j) => field(esc(q), `${b}.pg${j}`)).join('')}
+<h3>30 Prompt Journaling</h3>
+<p class="small muted">Satu prompt per hari. Jawab sejujurnya — tidak ada jawaban yang salah.</p>
+${W.map((w,wi) => { const n = w[2].filter((_,qi) => (getP(`${b}.w${wi}q${qi}`)||'').trim()).length; return sec(`m4w${wi}`, ['🌱','👣','🤝','🧭'][wi], esc(w[0]), `${n}/${w[2].length} terisi`, `<p class="small muted">${esc(w[1])}</p>` + w[2].map((q,qi) => field(`${wi*7+qi+1}. ${esc(q)}`, `${b}.w${wi}q${qi}`, '', 2)).join(''), false); }).join('')}
+${closing(4, ['Aku sudah memahami bahwa journaling bisa menjadi sarana mengenali diri dan mendekat kepada Allah.','Aku sudah mencoba atau menyiapkan teknik journaling 10 menit pagi.','Aku siap memakai prompt mingguan untuk menjaga refleksi dan ikhtiar harian.'])}`;
+}
+if(i === 5) body = `
+<div class="prose"><p>Tawakkal bukan berarti berhenti berusaha. Tawakkal adalah ketika kita sudah “mengikat unta” — menata niat, menyusun langkah, dan berikhtiar semampunya — lalu menyerahkan hasil akhirnya kepada Allah dengan hati yang lapang. Rasulullah ﷺ bersabda kepada seseorang yang bertanya apakah ia boleh membiarkan untanya tanpa diikat lalu bertawakkal: <i>“Ikatlah untamu, kemudian bertawakkallah.”</i> Ikhtiar dan tawakkal berjalan bersama.</p></div>
+<h3>3 Langkah Melepas Hasil dengan Ikhlas</h3>
+<div class="callout g"><h4>1. Akui ikhtiarmu</h4>Tanyakan dengan jujur: “Apa yang sudah aku usahakan hari ini?” Hargai langkah kecil yang sudah kamu lakukan, meski belum sempurna.</div>
+<div class="callout"><h4>2. Serahkan hasilnya</h4>Hasil, waktu, respons orang lain, dan jalan takdir adalah milik Allah. Ucapkan dalam hati: “Ya Allah, aku sudah berusaha. Kini aku titipkan hasilnya kepada-Mu.”</div>
+<div class="callout b"><h4>3. Evaluasi dengan lembut</h4>Apa yang bisa diperbaiki? Jadikan hasil sebagai petunjuk untuk langkah berikutnya, bukan alasan untuk berhenti.</div>
+<h3>Evaluasi Bulanan Islami</h3>
+<p class="small muted">Isi di akhir bulan untuk melihat perjalananmu dengan jujur, lembut, dan penuh harap kepada Allah.</p>
+${['Ikhtiar apa yang paling konsisten kulakukan bulan ini?','Nikmat Allah apa yang paling terasa dalam prosesku bulan ini?','Kebiasaan apa yang mulai membaik, meski pelan?','Tantangan apa yang paling sering membuatku goyah?','Pelajaran apa yang Allah ajarkan lewat bulan ini?','Langkah kecil apa yang ingin kubawa ke bulan berikutnya?'].map((q,j) => field(`${j+1}. ${esc(q)}`, `${b}.e${j}`)).join('')}
+<h3>Surat untuk Diriku 3 Bulan Lagi</h3>
+<div class="callout"><ol class="small"><li>Mulai dengan sapaan lembut untuk dirimu.</li><li>Ceritakan niat yang ingin kamu jaga.</li><li>Tuliskan ikhtiar kecil yang ingin kamu lanjutkan.</li><li>Ingatkan dirimu bahwa hasil tidak selalu datang cepat, tapi usaha yang benar tidak pernah sia-sia di sisi Allah.</li><li>Tutup dengan doa untuk dirimu tiga bulan lagi.</li></ol><div class="btns"><a class="btn sm" href="#doa">Tulis Surat untuk Diriku</a></div></div>
+${closing(5, ['Aku sudah memahami bahwa ikhtiar dan tawakkal berjalan bersama.','Aku sudah mengisi evaluasi bulanan dengan jujur dan lembut.','Aku sudah menulis surat untuk diriku 3 bulan lagi.'])}`;
+return `
+<a class="back" href="#modul">‹ Semua modul</a>
+<div class="ph"><h2>Modul ${i} — ${esc(MOD_INFO[i][0])}</h2><p>${esc(MOD_INFO[i][1])}</p></div>
+${body}
+<div class="navmod">${i>0?`<a class="btn ghost" href="#modul/${i-1}">‹ Modul ${i-1}</a>`:'<span></span>'}${i<5?`<a class="btn" href="#modul/${i+1}">Modul ${i+1} ›</a>`:`<a class="btn" href="#hari-ini">Ke Hari Ini ›</a>`}</div>`;
+}
+function m1Bars(){
+const has = AREAS.some((_,j) => getP(`x.modul.m1.s${j}`));
+if(!has) return `<p class="small muted" style="margin:0">Grafik roda hidupmu akan muncul di sini setelah kamu mengisi skor.</p>`;
+return `<b class="small">Peta 6 area hidupmu</b>` + AREAS.map((a,j) => { const v = +getP(`x.modul.m1.s${j}`) || 0; return `<div class="amrow"><span class="nm">${esc(a)}</span><span class="pc">${v||'–'}/10</span><div class="bar ${v<=4?'gold':''}"><i style="width:${v*10}%"></i></div></div>`; }).join('');
+}
+
+function renderModul(arg){const i=arg===undefined||arg===''?NaN:+arg;$('#x-modul').innerHTML=i>=0&&i<=5?rModul(i):rModulList()}
+
+/* ---------- Riwayat: pengaturan tambahan ---------- */
+function renderRw(){renderRw0();const l=S.x.lastBackup?fmt(ymd(new Date(S.x.lastBackup)),{day:'numeric',month:'long',year:'numeric'}):'belum pernah';
+ $('#xset').innerHTML=`<div class="card"><h3>Cadangan dalam bentuk file</h3><p class="mute">Terakhir dicadangkan: ${esc(l)}. Simpan seminggu sekali, misalnya kirim ke WhatsApp, Email atau Drive milikmu sendiri.</p><button class="btn" data-act="bkfile" style="justify-self:start">Simpan file cadangan</button><label class="btn ghost filebtn">Pulihkan dari file cadangan<input type="file" id="rsf" accept=".json,application/json,text/plain"></label></div>
+ <div class="card"><h3>Pengaturan tambahan</h3><label class="fl">Penyesuaian tanggal Hijriah</label><select data-k="x.hOff" data-rr="1">${[['-1','Mundur 1 hari'],['0','Sesuai kalender (bawaan)'],['1','Maju 1 hari']].map(([v,t])=>`<option value="${v}" ${String(S.x.hOff||0)===v?'selected':''}>${t}</option>`).join('')}</select><p class="mute">Kalender bawaan memakai Ummul Qura. Geser 1 hari bila berbeda dengan penetapan Kemenag.</p></div>
+ <div class="card"><h3>Amalan tambahanku</h3><p class="mute">Muncul di kartu Ibadah harian dan di Tracker.</p>${listOf(S.x.amalan).map(a=>`<div class="row">${inp(`x.amalan.${a.id}.t`,'Nama amalan')}<button class="x" data-act="ldel" data-p="x.amalan.${a.id}" aria-label="Hapus">×</button></div>`).join('')}<button class="lnk" data-act="ladd" data-p="x.amalan">+ Tambah amalan</button></div>
+ <div class="card"><h3>Jadwal ikhtiar tetapku</h3><p class="mute">Bisa disalin ke Jadwal ikhtiarku di halaman Hari Ini dengan sekali ketuk.</p>${listOf(S.x.jadwal,'jam').map(j=>`<div class="jx"><input type="time" data-k="x.jadwal.${j.id}.jam" value="${esc(j.jam||'')}" aria-label="Jam">${inp(`x.jadwal.${j.id}.akt`,'Aktivitas')}<button class="x" data-act="ldel" data-p="x.jadwal.${j.id}" aria-label="Hapus">×</button></div>`).join('')}<button class="lnk" data-act="ladd" data-p="x.jadwal">+ Tambah jadwal</button></div>`}
+$('#cp').addEventListener('click',()=>{S.x.lastBackup=Date.now();save()});
+$('#rs').addEventListener('click',()=>{initX();save()});
+async function bkFile(){const txt=JSON.stringify({app:'ikhtiar-jalur-langit-planner',at:new Date().toISOString(),data:S}),name=`Cadangan-Ikhtiar-Jalur-Langit-${today}.json`;let file=null;try{file=new File([txt],name,{type:'application/json'})}catch(x){}
+ if(file&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Cadangan Ikhtiar Jalur Langit'});markBk('Cadangan dibagikan');return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{const u=URL.createObjectURL(file||new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);markBk('File cadangan tersimpan di folder Download')}catch(x){toast('Gagal menyimpan file. Pakai tombol Salin cadangan.')}}
+function markBk(m){S.x.lastBackup=Date.now();save();toast(m,3500);rr()}
+function restoreFile(t){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{let o=JSON.parse(r.result);if(o&&o.app==='ikhtiar-jalur-langit-planner')o=o.data;if(o&&o.set&&o.days)return toast('File ini dari versi lama aplikasi, formatnya berbeda sehingga belum bisa dipulihkan di sini.',5000);if(!o||typeof o.days!=='object')throw 0;S=norm(o);initX();applySkin();save();toast('Alhamdulillah, data berhasil dipulihkan',3500);rr()}catch(x){toast('File cadangan tidak dikenali.')}};r.readAsText(f);t.value=''}
+function imgIn(t){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=720;let w=im.width,h=im.height;if(w>h&&w>M){h=Math.round(h*M/w);w=M}else if(h>=w&&h>M){w=Math.round(w*M/h);h=M}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);setP(t.dataset.img,c.toDataURL('image/jpeg',.72));rr();toast('Gambar ditambahkan')};im.onerror=()=>toast('Gambar tidak bisa dibaca. Coba foto lain.');im.src=r.result};r.readAsDataURL(f)}
+
+/* ---------- Isi lengkap: interaksi ---------- */
+function live(){const R=S.x.ram;
+ document.querySelectorAll('[data-live]').forEach(e=>{const t=e.dataset.live;
+  if(t==='zakat')e.textContent=rp(num(R.zakat.jiwa)*num(R.zakat.per));
+  else if(t==='angpao')e.textContent=rp(Object.values(R.silat).reduce((a,x)=>a+num(x&&x.angpao),0));
+  else if(t==='khn')e.textContent=Array.from({length:30},(_,i)=>i+1).filter(n=>R.kh['d'+n]).length;
+  else if(t==='khbar')e.style.width=Math.round(Array.from({length:30},(_,i)=>i+1).filter(n=>R.kh['d'+n]).length/30*100)+'%';
+  else if(t==='prep')e.textContent=RAM_PREP.filter((_,i)=>R.prep['p'+i]).length;
+  else if(t==='hb')e.textContent=Array.from({length:7},(_,i)=>add(rw,i)).filter(k=>S.days[k]?.hb?.[e.dataset.id]).length+'/7';
+  else if(t==='m1bars')e.innerHTML=m1Bars()})}
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='dq')return filterDoa(t.value);const k=t.dataset&&t.dataset.k;if(k&&t.type!=='checkbox'&&t.type!=='file'&&t.tagName!=='SELECT'){setP(k,t.value);live()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.type==='file'&&t.dataset.img)return imgIn(t);if(t.id==='rsf')return restoreFile(t);const k=t.dataset&&t.dataset.k;if(!k)return;
+ if(t.type==='checkbox')setP(k,t.checked);else if(t.tagName==='SELECT'||t.type==='date'||t.type==='time')setP(k,t.value);else return;live();if(t.dataset.rr)rr()});
+document.addEventListener('toggle',ev=>{const d=ev.target;if(!(d.dataset&&d.dataset.sec))return;const id=d.dataset.sec,c=S.x.sec[id],def=d.dataset.def!=='0';if(c===d.open||(c===undefined&&d.open===def))return;S.x.sec[id]=d.open;save()},true);
+const ACT={
+ fav:b=>{const id=b.dataset.id;if(S.x.fav[id])delete S.x.fav[id];else S.x.fav[id]=true;save();document.querySelectorAll(`[data-act=fav][data-id="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',!!S.x.fav[id]));toast(S.x.fav[id]?'Disimpan ke favorit':'Dihapus dari favorit');if(doaF==='★ Favorit'&&location.hash==='#doa')renderDoa()},
+ dcat:b=>{doaF=b.dataset.v;$('#dq').value='';$('#dnone').hidden=true;renderDoa()},
+ xam:b=>{const e=day(cur);e.xam=e.xam||{};e.xam[b.dataset.id]=!e.xam[b.dataset.id];save();renderXam()},
+ jfill:()=>{const e=day(cur);listOf(S.x.jadwal,'jam').filter(j=>(j.akt||'').trim()).forEach(j=>e.jad.push({j:j.jam||'',a:j.akt,d:false}));save();renderJad();renderTodayX();toast('Jadwal tetap disalin ke hari ini')},
+ copylink:async()=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);toast('Link disalin. Tempel di Chrome atau Safari.')}catch(x){toast('Salin link dari address bar ya')}},
+ bkfile:()=>bkFile(),
+ afuse:b=>{day(today).af=b.dataset.t;save();toast('Dipakai sebagai afirmasi hari ini')},
+ afkat:b=>{const k=AF_KAT[+b.dataset.k],have=new Set(Object.values(S.x.afku).map(x=>x&&x.t));let o=nxo(S.x.afku),n=0;k.a.forEach(a=>{if(!have.has(a)){S.x.afku[uid()+n]={t:a,o:o++};n++}});save();rr();toast(n?`${n} afirmasi ditambahkan`:'Semua sudah ada di daftarmu')},
+ ladd:b=>{const p=b.dataset.p,id=uid();setP(`${p}.${id}`,{o:nxo(getP(p))});rr();const f=document.querySelector(`[data-k^="${p}.${id}."]`);if(f)f.focus()},
+ ldel:b=>{if(sure(b)){delP(b.dataset.p);rr()}},
+ pdel:b=>{delP(b.dataset.p);rr()},
+ klm:b=>{rm=b.dataset.m;rt='bl';renderRen();window.scrollTo(0,0)},
+ sdopen:b=>{if(sure(b)){const x=S.x.suratDiri.find(o=>o.id===b.dataset.id);if(x)x.opened=true;save();renderSD()}},
+ sddel:b=>{if(sure(b)){S.x.suratDiri=S.x.suratDiri.filter(o=>o.id!==b.dataset.id);save();renderSD()}}};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(b&&ACT[b.dataset.act]){ev.preventDefault();ACT[b.dataset.act](b,ev)}});
+$('#v-syukur').addEventListener('click',goDay);
+
+/* ---------- Sambutan pertama ---------- */
+function onboard(){if(S.x.onb||S.sample||S.name||Object.keys(S.days).some(k=>score(S.days[k])>0))return;const m=$('#obm');m.hidden=false;
+ $('#obgo').onclick=()=>{S.name=$('#obn').value.trim();S.x.onb=1;save();m.hidden=true;show()};
+ $('#obmod').onclick=()=>{S.x.onb=1;save();m.hidden=true}}
+
 /* ---------- Navigasi ---------- */
-const V={'hari-ini':renderToday,rencana:renderRen,ramadan:renderRam,quran:renderQ,tracker:renderTr,mimpi:renderMimpi,doa:renderSurat,catatan:renderN,riwayat:renderRw,lainnya:renderSw};
-function show(){if(!S.ram.start)S.ram.start=ramStart();
- const v=V[location.hash.slice(1)]?location.hash.slice(1):'hari-ini',ph=matchMedia('(max-width:899px)').matches;
+const V={'hari-ini':renderToday,rencana:renderRen,ramadan:renderRam,quran:renderQ,tracker:renderTr,mimpi:renderMimpi,doa:renderDoaPage,afirmasi:renderAf,syukur:renderSy,muhasabah:renderMz,modul:renderModul,bonus:renderBonus,catatan:renderN,riwayat:renderRw,lainnya:renderSw};
+function show(keep){initX();if(!S.ram.start)S.ram.start=ramStart();
+ const [hh,arg]=location.hash.slice(1).split('/'),v=V[hh]?hh:'hari-ini',ph=matchMedia('(max-width:899px)').matches;
  document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s.id!=='v-'+v);
  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v||(ph&&(a.dataset.also||'').split(' ').includes(v)))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- V[v]();window.scrollTo(0,0)}
+ V[v](arg);if(!keep)window.scrollTo(0,0)}
 applySkin();
-window.addEventListener('hashchange',show);
-show();
+window.addEventListener('hashchange',()=>show());
+show();onboard();
 }
 </script>
 </body>

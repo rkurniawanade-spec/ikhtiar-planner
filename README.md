@@ -1,2 +1,2 @@
 # ikhtiar-planner
-Planner Muslimah Digital Ikhtiar Jalur Langit
+Planner Muslim Digital Ikhtiar Jalur Langit

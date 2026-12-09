@@ -772,7 +772,7 @@ const blanks=n=>Array.from({length:n},()=>({t:'',d:false}));
 const yr=()=>{const y=S.year[ry]=S.year[ry]||{w:'',a:{}};y.m=y.m||Array(12).fill('');return y};
 const mo=()=>{const m=S.month[rm]=S.month[rm]||{t:[],r:['','']};while(m.t.length<5)m.t.push({t:'',d:false});m.n=m.n||'';return m};
 const wk=()=>{const w=S.week[rw]=S.week[rw]||{t:blanks(3),r:['','','']};w.d=w.d||Array(7).fill('');w.n=w.n||'';w.rate=w.rate||0;return w};
-const tgt=(a,x)=>a.map((o,j)=>`<div class="row"><input type="checkbox" data-${x}d="${j}" ${o.d?'checked':''} aria-label="Tercapai"><input data-${x}t="${j}" value="${esc(o.t)}" placeholder="Prioritas ${j+1}" aria-label="Prioritas ${j+1}"></div>`).join('');
+const tgt=(a,x)=>a.map((o,j)=>`<div class="row"><input type="checkbox" data-${x}td="${j}" ${o.d?'checked':''} aria-label="Tercapai"><input data-${x}tt="${j}" value="${esc(o.t)}" placeholder="Prioritas ${j+1}" aria-label="Prioritas ${j+1}"></div>`).join('');
 const avgOf=ks=>{const a=ks.filter(k=>score(S.days[k])>0);return[a.length,a.length?Math.round(a.reduce((s,k)=>s+score(S.days[k]),0)/a.length*100):0]};
 function renderRen0(){document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===rt));const B=$('#rbody');
  if(rt==='th'){const y=yr();$('#rl').textContent='Tahun '+ry;

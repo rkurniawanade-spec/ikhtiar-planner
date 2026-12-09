@@ -604,7 +604,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:
  <p class="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</p>
  <h2 id="obh" style="text-align:center">Selamat datang di Ikhtiar Jalur Langit</h2>
  <p class="mute" style="text-align:center">Ruang kecil untuk menata niat, menjaga amalan, dan menitipkan doa-doamu. Cukup 10 menit sehari.</p>
- <label class="fl" for="obn">Boleh tahu nama panggilanmu?</label><input id="obn" placeholder="Contoh: Aisyah" autocomplete="given-name">
+ <label class="fl" for="obn">Boleh tahu nama panggilanmu?</label><input id="obn" placeholder="Tulis nama panggilanmu" autocomplete="given-name">
  <div class="callout"><b>Penting dibaca</b><ul><li>Isi plannermu tersimpan <b>di perangkat ini saja</b>, privat, tidak dikirim ke server mana pun.</li><li>Selalu buka dari <b>browser yang sama</b>. Jangan hapus data atau riwayat browser.</li><li>Pasang di layar utama: Android lewat menu Chrome ⋮ lalu “Tambahkan ke layar utama”, iPhone lewat Safari, tombol Bagikan, lalu “Tambah ke Layar Utama”.</li><li>Buat <b>cadangan</b> seminggu sekali di menu Riwayat.</li></ul></div>
  <button class="btn" id="obgo">Bismillah, mulai</button>
  <a class="lnk" id="obmod" href="#modul/0" style="text-align:center;justify-self:center">Baca panduan Modul 0 dulu</a>
@@ -664,7 +664,7 @@ const cups=(n,attr)=>Array.from({length:8},(_,i)=>`<button class="cup" data-${at
 const fresh=n=>({name:n||'',sample:false,skin:'teal',tgt:2,days:{},mimpi:[],surat:[],year:{},month:{},week:{},ram:{start:'',d:{},ch:{}},quran:[],notes:[],todo:[],surah:{},khatam:0,juz:{},agenda:{},x:{}});
 const blank=()=>({niat:'',todo:[{t:'',d:false},{t:'',d:false},{t:'',d:false}],sh:{},am:{},hal:0,mood:'',doa:'',jad:[],sy:['','',''],mq:['','','',''],air:0,tdr:0,rate:0,note:'',sp:{},st:''});
 function seed(){let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;
- const s=Object.assign(fresh('Aisyah'),{sample:true});
+ const s=Object.assign(fresh(''),{sample:true});
  const NI=['Bismillah, hari ini aku berniat menjaga sholat di awal waktu.','Hari ini aku ingin lebih sabar menghadapi pekerjaan.','Aku berniat menyelesaikan satu tugas besar dengan tenang.'];
  const TD=[['Selesaikan laporan kantor','Telepon Ibu','Olahraga 20 menit'],['Siapkan bahan kue pesanan','Baca 10 halaman buku','Rapikan kamar'],['Kirim 5 penawaran','Masak untuk keluarga','Tidur sebelum jam 10']];
  const SY=['Masih diberi kesehatan','Ibu sehat dan tertawa hari ini','Pesanan pertama minggu ini datang','Bisa sholat Dhuha lagi','Teman yang mau mendengarkan','Hujan sore yang menenangkan'];
